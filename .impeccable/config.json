@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "dev/preview-redesign/index.html"
+        ],
+        "createdAt": "2026-12-10T18:26:20.033Z",
+        "reason": "Claude: the back-view tee photo sits at opacity 0 until the Front/Back tab switches to it (templates/index.liquid #teeTabs); it is shown, not buried"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dev/preview-redesign/index.html"
+        ],
+        "createdAt": "2026-12-10T18:26:27.634Z",
+        "reason": "Claude: only hit is tee-stage, the product photo stage; children are images and tab buttons, not text flush to a border"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dev/preview-redesign/about.html"
+        ],
+        "createdAt": "2026-12-10T18:26:27.659Z",
+        "reason": "Claude: only hit is faq-list, whose border-top is a divider; each FAQ row carries its own padding"
+      }
+    ]
+  }
+}

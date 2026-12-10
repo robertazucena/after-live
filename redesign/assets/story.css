@@ -5,7 +5,7 @@
    monochrome so the real shoot can drop in without restyling.
    ============================================================ */
 .ax{
-  --ax-paper:#ffffff; --ax-ink:#151515; --ax-soft:#4b4b4b; --ax-mute:#8b8b8b; --ax-veil:#f1f1f1;
+  --ax-paper:#ffffff; --ax-ink:#151515; --ax-soft:#4b4b4b; --ax-mute:#707070; --ax-veil:#f1f1f1;
   --ax-line:rgba(21,21,21,.14); --ax-night:#121212;
   --pad:clamp(20px,5.2vw,84px); --sec:clamp(120px,18vh,200px); --navh:84px;
   --out:cubic-bezier(.16,1,.3,1); --io:cubic-bezier(.65,0,.35,1);
@@ -273,8 +273,8 @@ header.nav{transition:padding .5s var(--out),background-color .6s var(--io),bord
 .st-on .st-small:not(.scene-tee) img{scale:1.1}
 .st-on .st-rail{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 clamp(16px,2vw,32px);position:absolute;left:var(--pad);right:var(--pad);bottom:44px;border-top:1px solid rgba(255,255,255,.18);z-index:3}
 .st-fill{position:absolute;left:0;top:-1px;width:100%;height:1px;background:#ffffff;transform-origin:0 50%;transform:scaleX(.25)}
-.st-rail button{all:unset;cursor:pointer;padding:18px 0 0;font-size:1rem;line-height:1.3;color:rgba(255,255,255,.46);transition:color .5s var(--out)}
-.st-rail b{display:block;margin-bottom:.35rem;font-weight:400;font-size:.82rem;color:rgba(255,255,255,.38);transition:color .5s var(--out)}
+.st-rail button{all:unset;cursor:pointer;padding:18px 0 0;font-size:1rem;line-height:1.3;color:rgba(255,255,255,.62);transition:color .5s var(--out)}
+.st-rail b{display:block;margin-bottom:.35rem;font-weight:400;font-size:.82rem;color:rgba(255,255,255,.56);transition:color .5s var(--out)}
 .st-rail button:hover,.st-rail button:hover b{color:rgba(255,255,255,.82)}
 .st-rail button.on,.st-rail button.on b{color:#ffffff}
 .st-rail button:focus-visible{outline:1px solid #ffffff;outline-offset:8px}
