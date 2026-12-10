@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>About | After</title>
+
+<meta name="theme-color" content="#f7f7f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2318150f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' font-style='italic' fill='%23ffffff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../redesign/assets/theme.css">
+<link rel="stylesheet" href="../../redesign/assets/story.css">
+
+<script>
+/* page transition: leaving fades the page out, arriving plays the same preloader
+   as a first visit, then wipes it away with a soft gradient. */
+(function(){
+  var d=document,h=d.documentElement,ss;try{ss=sessionStorage}catch(e){}
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ss&&ss.getItem('ax-pt')){ss.removeItem('ax-pt');h.classList.add('pt-in');}
+  d.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self'||a.hasAttribute('download')||a.protocol!==location.protocol||a.host!==location.host)return;
+    if(a.pathname===location.pathname&&a.search===location.search)return; /* same page / #anchor */
+    e.preventDefault();if(ss)ss.setItem('ax-pt','1');
+    if(calm){location.href=a.href;return}
+    h.classList.add('pt-out');setTimeout(function(){location.href=a.href},480);
+  });
+  addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('pt-out')});
+  /* once a scroll reveal has finished, drop its mask so nothing stays clipped
+     at the box edge (descenders like g and p, italic overhangs) */
+  d.addEventListener('transitionend',function(e){if(e.propertyName==='--rv'&&e.target.classList&&e.target.classList.contains('in'))e.target.classList.add('rv-done')});
+})();
+</script>
+</head>
+<body class="ax">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="grain" width="100%" height="100%">
+  <filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+</svg>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pre-book">
+    <div class="pre-spine"></div>
+    <div class="pre-cover"></div>
+    <div class="pre-page p3"></div>
+    <div class="pre-page p2"></div>
+    <div class="pre-page"></div>
+  </div>
+  <div class="pre-text">
+    <span class="pre-word">After</span>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <a href="index.html" class="nav-mark">After</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#artifact">The shirt</a>
+    <a href="index.html#story">Story</a>
+    <a href="about.html">About</a>
+    <a href="chapter-01.html">Read</a>
+  </nav>
+  <div class="nav-cart">
+    <button id="cartOpenBtn">Cart (<span id="cartCount">0</span>)</button>
+    <button class="nav-burger" id="burgerBtn" aria-label="Open menu">
+      <svg width="22" height="14" viewBox="0 0 22 14"><rect width="22" height="1.4" fill="currentColor"/><rect y="12.6" width="22" height="1.4" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-x" id="menuClose" type="button">Close</button>
+  <a href="index.html#artifact">The shirt</a>
+  <a href="index.html#story">Story</a>
+  <a href="about.html">About</a>
+  <a href="chapter-01.html">Read Chapter 01</a>
+  <a href="#" id="mobileCartLink">Cart</a>
+</div>
+
+<main class="ab" id="main">
+
+  <!-- who we are -->
+  <section class="ab-intro" aria-labelledby="abTitle">
+    <div class="ab-intro-copy">
+      <h1 class="ab-h1 reveal" id="abTitle">Not a clothing brand. Stories you can wear.</h1>
+      <p class="ab-lede reveal">After is built one chapter at a time, by people who'd rather tell you one true thing slowly than a hundred things fast. There is no season calendar and no drop schedule. A chapter is released when it's finished, not before.</p>
+      <p class="ab-mantra reveal">Read it. Wear it. Keep it.</p>
+    </div>
+    <figure class="ab-intro-fig reveal"><img src="../../redesign/assets/about-desk.jpg" width="1200" height="1500" alt="A typewriter on a desk at night, a page in the roller, lit by a desk lamp and a candle." fetchpriority="high"></figure>
+  </section>
+
+  <!-- how a chapter becomes a shirt -->
+  <section class="ab-process" aria-labelledby="abProcTitle">
+    <figure class="ab-process-fig reveal">
+      <img src="../../redesign/assets/the-after-lifestyle-drafting.jpg" width="1086" height="1448" alt="A man at a drafting table in the After. tee, a ruler and pencil in hand." loading="lazy">
+      <figcaption>Every chapter is worked over slowly, by hand, before it's ever printed.</figcaption>
+    </figure>
+    <div class="ab-process-copy">
+      <h2 class="ax-h2 reveal" id="abProcTitle">How a chapter becomes a shirt</h2>
+      <ol class="ab-steps">
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5.6c0-.9.7-1.6 1.6-1.6h9.8c.4 0 .8.2 1.1.5l2.4 2.4c.3.3.5.7.5 1.1v11.5c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+          <h3>Write</h3>
+          <p>A short chapter is written first. The story always comes before the shirt.</p>
+        </li>
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.3" opacity=".55"/><circle cx="12" cy="12" r="10.6" opacity=".3"/></svg></span>
+          <h3>Distill</h3>
+          <p>One image from the story is chosen: a single mark that carries the whole chapter.</p>
+        </li>
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l-4 3.2 2.4 2.4L8 8v12h8V8l1.6 1.6L20 7.2 16 4l-2 1.6h-4L8 4z"/></svg></span>
+          <h3>Print</h3>
+          <p>The mark is screen-printed once per garment. Fifty shirts per size, no more.</p>
+        </li>
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5l8-4 8 4-8 4-8-4z"/><path d="M4 8.5v7l8 4 8-4v-7"/><path d="M12 12.5v7"/></svg></span>
+          <h3>Release</h3>
+          <p>Chapter and shirt go live together. When it sells out, it closes for good.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- questions -->
+  <section class="ax-faq" id="faq" aria-labelledby="faqTitle">
+    <header class="ax-head">
+      <h2 class="ax-h2 reveal" id="faqTitle">What to know first</h2>
+    </header>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">How limited is limited?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>Exactly fifty pieces per size, per chapter. When a size sells out it's marked on the shirt and never restocked. The count under the size buttons is live.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Which sizes are there?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>The sizes shown on the shirt, cut as a relaxed unisex fit. Open the size guide for chest and length in inches before you buy.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Shipping and delivery<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>Orders ship within 2 business days and arrive in 3 to 7 days, depending on where you are. Every shirt travels in packaging made as part of the chapter.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Care<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>Cold wash, inside out, hang dry. The cotton is stone-washed before printing, so it's meant to soften with time rather than be babied.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the numbers -->
+  <section class="ab-stats" aria-label="After in numbers">
+    <dl>
+      <div class="reveal"><dt>2026</dt><dd>Founded</dd></div>
+      <div class="reveal"><dt>01</dt><dd>Chapters released</dd></div>
+      <div class="reveal"><dt>50</dt><dd>Pieces per size</dd></div>
+      <div class="reveal"><dt>0</dt><dd>Restocks, ever</dd></div>
+    </dl>
+  </section>
+
+  <!-- where to go next -->
+  <section class="ab-next" aria-labelledby="abNextTitle">
+    <h2 class="ax-h2 reveal" id="abNextTitle">Start with Chapter 01.</h2>
+    <div class="ab-ctas reveal">
+      <a class="ax-btn ab-btn-light" href="chapter-01.html">Read the chapter</a>
+      <a class="ax-link ab-link-light" href="index.html#artifact">Own the shirt</a>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-mark">After</div>
+        <p class="footer-mark-sub">A digital storytelling platform for wearable chapters. Every release tells one story, then closes.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="index.html#artifact">Chapter 01 — The After.</a>
+        <a href="#" id="footerCartLink2">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="about.html">About</a>
+        <a href="about.html#faq">FAQ</a>
+        <a href="chapter-01.html">Read Chapter 01</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Est. 2026 — Archive 001</span>
+      <span>All chapters limited. No restocks.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Chapter</h3>
+    <button class="cart-close" id="cartCloseBtn" type="button">Close</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Nothing owned yet.<br>The story is still just a story.</div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cart-row"><span>Items</span><span id="cartItemCount">0</span></div>
+    <button class="btn" id="checkoutBtn">Own the Chapter →</button>
+  </div>
+</div>
+
+<script src="../../redesign/assets/theme.js"></script>
+</body>
+</html>

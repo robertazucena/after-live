@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapter 01 | After</title>
+
+<meta name="theme-color" content="#f7f7f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2318150f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' font-style='italic' fill='%23ffffff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../redesign/assets/theme.css">
+<link rel="stylesheet" href="../../redesign/assets/story.css">
+<link rel="stylesheet" href="../../redesign/assets/chapter.css">
+<script>
+/* page transition: leaving fades the page out, arriving plays the same preloader
+   as a first visit, then wipes it away with a soft gradient. */
+(function(){
+  var d=document,h=d.documentElement,ss;try{ss=sessionStorage}catch(e){}
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ss&&ss.getItem('ax-pt')){ss.removeItem('ax-pt');h.classList.add('pt-in');}
+  d.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self'||a.hasAttribute('download')||a.protocol!==location.protocol||a.host!==location.host)return;
+    if(a.pathname===location.pathname&&a.search===location.search)return; /* same page / #anchor */
+    e.preventDefault();if(ss)ss.setItem('ax-pt','1');
+    if(calm){location.href=a.href;return}
+    h.classList.add('pt-out');setTimeout(function(){location.href=a.href},480);
+  });
+  addEventListener('pageshow',function(e){if(e.persisted)h.classList.remove('pt-out')});
+  /* once a scroll reveal has finished, drop its mask so nothing stays clipped
+     at the box edge (descenders like g and p, italic overhangs) */
+  d.addEventListener('transitionend',function(e){if(e.propertyName==='--rv'&&e.target.classList&&e.target.classList.contains('in'))e.target.classList.add('rv-done')});
+})();
+</script>
+</head>
+<body class="ax">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="grain" width="100%" height="100%">
+  <filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+</svg>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pre-book">
+    <div class="pre-spine"></div>
+    <div class="pre-cover"></div>
+    <div class="pre-page p3"></div>
+    <div class="pre-page p2"></div>
+    <div class="pre-page"></div>
+  </div>
+  <div class="pre-text">
+    <span class="pre-word">After</span>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <a href="index.html" class="nav-mark">After</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#artifact">The shirt</a>
+    <a href="index.html#story">Story</a>
+    <a href="about.html">About</a>
+    <a href="chapter-01.html">Read</a>
+  </nav>
+  <div class="nav-cart">
+    <button id="cartOpenBtn">Cart (<span id="cartCount">0</span>)</button>
+    <button class="nav-burger" id="burgerBtn" aria-label="Open menu">
+      <svg width="22" height="14" viewBox="0 0 22 14"><rect width="22" height="1.4" fill="currentColor"/><rect y="12.6" width="22" height="1.4" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-x" id="menuClose" type="button">Close</button>
+  <a href="index.html#artifact">The shirt</a>
+  <a href="index.html#story">Story</a>
+  <a href="about.html">About</a>
+  <a href="chapter-01.html">Read Chapter 01</a>
+  <a href="#" id="mobileCartLink">Cart</a>
+</div>
+
+<main class="cr" id="main">
+
+  <!-- the story: no blocks. each line sits on its own and moves at its own depth -->
+  <section class="rf" aria-label="Chapter 01, The After.">
+  <div class="rf-pg rf-cover">
+    <p class="rf-i rf-small rv" style="--x:8;--w:30;--g:0" data-p=".14">Chapter 01</p>
+    <h1 class="rf-i rf-h1 rv" style="--x:6;--w:90;--g:2" data-p=".04">The After.</h1>
+    <figure class="rf-ph rf-cv cv-1 rv" style="--x:57;--y:16;--w:33;--r:3/4" data-p=".18"><img src="../../redesign/assets/cover-window.jpg" width="675" height="900" alt="" fetchpriority="high"></figure>
+    <p class="rf-i rf-lede rv" style="--x:8;--w:30;--g:3" data-p="-.04">A short story in eight pages. Scroll slowly.</p>
+    <a class="rf-i rf-begin rv" href="#p1" style="--x:8;--w:30;--g:7" data-p=".1"><i aria-hidden="true"></i>Begin reading</a>
+  </div>
+  <article class="rf-pg" id="p1" aria-label="Page 1 of 8">
+    <figure class="rf-ph rv" style="--x:58;--y:2;--w:34;--r:4/5" data-p=".26"><img src="../../redesign/assets/story-crowd.jpg" width="900" height="1200" alt="A crowd walking through a city street at night, blurred by motion." loading="lazy"></figure>
+    <p class="rf-i rf-small rv" style="--x:8;--w:20;--g:0" data-p=".14">01 &nbsp; Before</p>
+    <h2 class="rf-i rf-h2 rv" style="--x:8;--w:40;--g:1.5" data-p=".05">Once</h2>
+    <p class="rf-i rf-p rv" style="--x:24;--w:30;--g:10" data-p="-.06">There was a room full of noise, and a version of us that believed it would stay that way.</p>
+    <p class="rf-i rf-p rv" style="--x:14;--w:32;--g:12" data-p=".1">We built routines like promises. We mistook momentum for permanence.</p>
+  </article>
+  <article class="rf-pg" id="p2" aria-label="Page 2 of 8">
+    <figure class="rf-ph rv" style="--x:0;--y:6;--w:31;--r:3/4" data-p=".24"><img src="../../redesign/assets/the-after-lifestyle-drafting.jpg" width="1086" height="1448" alt="A man drawing at a drafting table, a ruler and pencil in hand." loading="lazy"></figure>
+    <p class="rf-i rf-small rv" style="--x:56;--w:20;--g:0" data-p=".14">02 &nbsp; Before</p>
+    <h2 class="rf-i rf-h2 rv" style="--x:56;--w:40;--g:1.5" data-p=".05">A draft</h2>
+    <p class="rf-i rf-p rv" style="--x:34;--w:30;--g:10" data-p="-.07">We called it a plan. We called it forever.</p>
+    <p class="rf-i rf-p rv" style="--x:58;--w:30;--g:12" data-p=".09">We were only wrong about the second part. Everything, it turns out, is a draft.</p>
+  </article>
+  <article class="rf-pg" id="p3" aria-label="Page 3 of 8">
+    <figure class="rf-ph rv" style="--x:64;--y:18;--w:28;--r:1/1" data-p=".28"><img src="../../redesign/assets/story-chairs.jpg" width="900" height="1200" alt="Two empty chairs side by side in a dark room." loading="lazy"></figure>
+    <p class="rf-i rf-small rv" style="--x:14;--w:20;--g:0" data-p=".14">03 &nbsp; Before</p>
+    <h2 class="rf-i rf-h2 rv" style="--x:14;--w:50;--g:1.5" data-p=".05">Back to back</h2>
+    <p class="rf-i rf-p rv" style="--x:30;--w:28;--g:10" data-p="-.06">We sat close enough to touch and looked in opposite directions.</p>
+    <p class="rf-i rf-p rv" style="--x:22;--w:30;--g:12" data-p=".1">There would be time to turn around. There was always going to be time.</p>
+  </article>
+  <article class="rf-pg" id="p4" aria-label="Page 4 of 8">
+    <figure class="rf-ph rv" style="--x:0;--y:0;--w:27;--r:2/3" data-p=".24"><img src="../../redesign/assets/story-room.jpg" width="900" height="1200" alt="A dark, empty room with one patch of light from the window." loading="lazy"></figure>
+    <p class="rf-i rf-small rv" style="--x:36;--w:20;--g:0" data-p=".14">04 &nbsp; The break</p>
+    <h2 class="rf-i rf-h2 rf-big rv" style="--x:36;--w:60;--g:1.5" data-p=".03">Then, it stopped</h2>
+    <p class="rf-i rf-p rv" style="--x:30;--w:28;--g:12" data-p=".1">Without ceremony. No sound announced it. Only its absence did.</p>
+    <p class="rf-i rf-p rv" style="--x:62;--w:26;--g:8" data-p="-.08">The room was suddenly larger than anyone remembered.</p>
+  </article>
+  <article class="rf-pg" id="p5" aria-label="Page 5 of 8">
+    <p class="rf-i rf-small rv" style="--x:8;--w:20;--g:0" data-p=".14">05 &nbsp; The break</p>
+    <h2 class="rf-i rf-q rv" style="--x:8;--w:74;--g:1.5" data-p=".04">What remains when the noise finally stops?</h2>
+  </article>
+  <article class="rf-pg" id="p6" aria-label="Page 6 of 8">
+    <figure class="rf-ph rv" style="--x:4;--y:2;--w:34;--r:3/4" data-p=".26"><img src="../../redesign/assets/story-fabric.jpg" width="900" height="1200" alt="Soft folds of pale fabric in low light." loading="lazy"></figure>
+    <p class="rf-i rf-small rv" style="--x:60;--w:20;--g:0" data-p=".14">06 &nbsp; After</p>
+    <h2 class="rf-i rf-h2 rv" style="--x:60;--w:36;--g:1.5" data-p=".05">Not an echo</h2>
+    <p class="rf-i rf-p rv" style="--x:60;--w:30;--g:10" data-p="-.06">Not an echo. Not a scar. Something else, quieter, and still ours.</p>
+    <p class="rf-i rf-p rv" style="--x:44;--w:30;--g:12" data-p=".1">We carried it the way you carry something on your back: always there, rarely seen.</p>
+  </article>
+  <article class="rf-pg" id="p7" aria-label="Page 7 of 8">
+    <figure class="rf-ph rv" style="--x:62;--y:4;--w:36;--r:1/1" data-p=".26"><img src="../../redesign/assets/story-ripple.jpg" width="900" height="1200" alt="Rain rippling across a still puddle." loading="lazy"></figure>
+    <p class="rf-i rf-small rv" style="--x:8;--w:20;--g:0" data-p=".14">07 &nbsp; After</p>
+    <h2 class="rf-i rf-h2 rv" style="--x:8;--w:50;--g:1.5" data-p=".05">What remains</h2>
+    <p class="rf-i rf-p rv" style="--x:30;--w:28;--g:10" data-p="-.07">A single mark, faint but permanent: the shape a thing leaves behind after it has finished changing you.</p>
+    <p class="rf-i rf-p rf-def rv" style="--x:10;--w:34;--g:12" data-p=".1"><i>after</i> (n.), the trace left behind by something that has already passed.</p>
+  </article>
+  <article class="rf-pg" id="p8" aria-label="Page 8 of 8">
+    <figure class="rf-ph rv" style="--x:64;--y:4;--w:28;--r:4/3" data-p=".26"><img src="../../redesign/assets/story-sea.jpg" width="900" height="1200" alt="A grey sea meeting the horizon under a pale sky." loading="lazy"></figure>
+    <p class="rf-i rf-small rv" style="--x:8;--w:20;--g:0" data-p=".14">08 &nbsp; The mark</p>
+    <h2 class="rf-i rf-h2 rf-big rv" style="--x:8;--w:80;--g:1.5" data-p=".03">The After.</h2>
+    <p class="rf-i rf-p rv" style="--x:40;--w:30;--g:10" data-p="-.07">We started calling it the After. Then we printed it, once, on fifty shirts per size.</p>
+    <p class="rf-i rf-p rv" style="--x:30;--w:30;--g:10" data-p=".09">Every chapter leaves something behind. This is Chapter 01&rsquo;s.</p>
+  </article>
+  </section>
+
+  <!-- the end of the chapter -->
+  <section class="cr-end" id="crEnd" aria-labelledby="crEndH">
+    <div class="cr-end-copy">
+      <p class="cr-kicker rv">End of Chapter 01</p>
+      <h2 class="cr-end-h rv" id="crEndH">The story ends here.</h2>
+      <p class="rv">The mark stays. The After. tee carries it: fifty per size, black or white, printed once and never restocked.</p>
+      <div class="cr-ctas rv">
+        <a class="ax-btn cr-btn-light" href="index.html#artifact">Own Chapter 01</a>
+        <a class="ax-link cr-link-light" href="#p1" id="fmAgain">Read it again</a>
+      </div>
+      <div class="cr-next-ch rv">
+        <p>Next: Chapter 02, Anchor</p>
+        <p>Sealed until it's finished</p>
+      </div>
+    </div>
+    <figure class="cr-end-fig rv"><img src="../../redesign/assets/look-7.jpg" width="1086" height="1448" alt="A young man in glasses and the black After. tee, a silver pendant on a chain, facing the camera." loading="lazy"></figure>
+  </section>
+
+  <!-- how the chapter was made -->
+  <section class="cr-make" aria-labelledby="crMakeH">
+    <div class="cr-make-head">
+      <h2 class="ax-h2 rv" id="crMakeH">How the page became a shirt</h2>
+      <p class="rv">From the first draft to the folded tee, in the order it happened.</p>
+    </div>
+    <ol class="cr-make-row">
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-01.jpg" width="750" height="1000" alt="A hand sketching the first pages at a desk." loading="lazy"></figure><p><b>Draft pages</b>The story is written first, on paper.</p></li>
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-02.jpg" width="1000" height="1000" alt="Pencils and loose drafts on a work table." loading="lazy"></figure><p><b>The mark</b>The story is cut down to one shape.</p></li>
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-03.jpg" width="1000" height="750" alt="A printing screen held up to the window light." loading="lazy"></figure><p><b>The screen</b>The mark is burned onto a print screen.</p></li>
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-04.jpg" width="1000" height="666" alt="The mark printed across a row of cut fabric." loading="lazy"></figure><p><b>First proof</b>Printed once, checked against the page.</p></li>
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-05.jpg" width="720" height="900" alt="A shirt guided under the sewing needle." loading="lazy"></figure><p><b>On the line</b>Cut and sewn in heavyweight cotton.</p></li>
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-06.jpg" width="667" height="1000" alt="A black After. tee, folded square." loading="lazy"></figure><p><b>Folded</b>Fifty per size, then the chapter closes.</p></li>
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-07.jpg" width="1000" height="800" alt="The white After. tee laid flat." loading="lazy"></figure><p><b>The white tee</b>The same mark, in white.</p></li>
+      <li class="rv"><figure><img src="../../redesign/assets/gallery-08.jpg" width="750" height="1000" alt="Two people on the rocks at dusk, the ripple mark on both shirts." loading="lazy"></figure><p><b>Worn</b>Archive 001, out in the world.</p></li>
+    </ol>
+  </section>
+
+</main>
+<script src="../../redesign/assets/chapter.js"></script>
+
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-mark">After</div>
+        <p class="footer-mark-sub">A digital storytelling platform for wearable chapters. Every release tells one story, then closes.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="index.html#artifact">Chapter 01 — The After.</a>
+        <a href="#" id="footerCartLink2">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="about.html">About</a>
+        <a href="about.html#faq">FAQ</a>
+        <a href="chapter-01.html">Read Chapter 01</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Est. 2026 — Archive 001</span>
+      <span>All chapters limited. No restocks.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Chapter</h3>
+    <button class="cart-close" id="cartCloseBtn" type="button">Close</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Nothing owned yet.<br>The story is still just a story.</div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cart-row"><span>Items</span><span id="cartItemCount">0</span></div>
+    <button class="btn" id="checkoutBtn">Own the Chapter →</button>
+  </div>
+</div>
+
+<script src="../../redesign/assets/theme.js"></script>
+</body>
+</html>

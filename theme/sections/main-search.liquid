@@ -1,0 +1,18 @@
+<section class="plain" aria-labelledby="sr-h">
+  <h1 class="h-xl" id="sr-h">Search</h1>
+  <div class="plain__body">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="field">
+      <label class="vh" for="q">Search the chapters</label>
+      <input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="A chapter, a word">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <p>Nothing matches “{{ search.terms | escape }}”. Try a chapter number or its title.</p>
+      {%- else -%}
+        <ul role="list" class="lines">{%- for r in search.results -%}<li class="line" style="grid-template-columns:1fr"><a class="line__t" href="{{ r.url }}">{{ r.title }}</a></li>{%- endfor -%}</ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}{ "name": "Search" }{% endschema %}

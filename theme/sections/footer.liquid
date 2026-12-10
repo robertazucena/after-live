@@ -1,0 +1,49 @@
+{%- liquid
+  assign img = section.settings.image
+  assign links = section.settings.menu.links
+-%}
+<footer class="ft">
+  <div class="ft__fig">
+    {%- if img != blank -%}
+      {{ img | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(max-width: 760px) 100vw, 50vw', alt: img.alt, data-drift: '' }}
+    {%- else -%}
+      <img src="{{ section.settings.fallback | default: 'making-04.jpg' | asset_url }}" alt="Chapter 01, the ripple printed across the back" width="1020" height="1220" loading="lazy" data-drift>
+    {%- endif -%}
+  </div>
+  <div class="ft__side">
+    <p class="ft__mark">After.</p>
+    <ul class="ft__menu" role="list">
+      {%- for l in links -%}
+        <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+      {%- else -%}
+        <li><a href="/pages/chapter-01">Read Chapter 01</a></li>
+        <li><a href="{{ section.settings.shirt_url | default: routes.all_products_collection_url }}">Own Chapter 01</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">All chapters</a></li>
+        <li><a href="/pages/about">About</a></li>
+        <li><a href="/pages/faq">Questions</a></li>
+      {%- endfor -%}
+    </ul>
+    <div class="ft__blocks">
+      <div><b>Write to us</b>{% if section.settings.email != blank %}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{% else %}<a href="{{ routes.root_url }}pages/contact">Contact page</a>{% endif %}</div>
+      <div><b>Elsewhere</b>{% if section.settings.instagram != blank %}<a href="{{ section.settings.instagram }}">Instagram</a>{% else %}One email per chapter, nothing else.{% endif %}</div>
+    </div>
+    <div class="ft__legal">
+      <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. Est. 2026, Archive 001. Every chapter is limited; none is restocked.</p>
+      {%- if section.settings.credits != blank -%}<p>{{ section.settings.credits }}</p>{%- endif -%}
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photograph", "info": "A close crop of the shirt, larger than anywhere above." },
+    { "type": "text", "id": "fallback", "label": "Theme photo (when no image chosen)", "default": "making-04.jpg" },
+    { "type": "link_list", "id": "menu", "label": "Menu" },
+    { "type": "url", "id": "shirt_url", "label": "Link to the shirt" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "richtext", "id": "credits", "label": "Photo credits" }
+  ]
+}
+{% endschema %}

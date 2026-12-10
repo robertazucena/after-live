@@ -1,0 +1,16 @@
+<section class="ab" aria-labelledby="ab-h">
+  <h1 class="h-xl" id="ab-h">{{ section.settings.heading }}</h1>
+  <p class="ab__say">{{ section.settings.say }}</p>
+  <div class="ab__txt">{{ section.settings.text }}</div>
+</section>
+{% schema %}
+{
+  "name": "About",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Read it. Wear it. Keep it." },
+    { "type": "textarea", "id": "say", "label": "Statement", "default": "After is not a clothing brand. It is a collection of stories you can wear." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>After is built one chapter at a time, by people who would rather tell you one true thing slowly than a hundred things fast. There is no season calendar and no drop schedule: a chapter is released when it is finished, not before.</p>" }
+  ],
+  "presets": [ { "name": "About" } ]
+}
+{% endschema %}

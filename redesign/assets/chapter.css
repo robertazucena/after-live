@@ -1,0 +1,104 @@
+/* ============================================================
+   After: Chapter 01 as a film (page.chapter-01 only, on top of story.css).
+   The stage pins; scroll plays nine scenes. chapter.js writes one number
+   per scene, --t (0 to 1), and every effect below is a window on it, so
+   each scene has its own device taken from the story:
+   noise, a correction, a picture coming apart, a hard cut to silence,
+   words lighting, afterimages, the mark rising, the last picture opening.
+   Without the script (or with reduced motion) the scenes simply stack,
+   each shown in its finished state.
+   ============================================================ */
+.cr{display:block}
+.cr-kicker{margin:0;font-size:.95rem;color:var(--ax-soft)}
+.cr-ctas{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;margin-top:2.2rem}
+.cr-ctas .cr-link-light{margin:0;color:#ffffff}
+.cr-btn-light{background:#ffffff;color:var(--ax-ink);border-color:#ffffff}
+.cr-btn-light:hover{background:#e6e6e6}
+
+/* the nav follows the film: dark over dark scenes and the end */
+header.nav{transition:padding .5s var(--out),background-color .9s var(--io),border-color .9s var(--io),color .9s var(--io)}
+.cr-dark header.nav.scrolled{background:rgba(21,21,21,.88);border-bottom-color:rgba(255,255,255,.1)}
+.cr-dark header.nav .nav-mark,.cr-dark header.nav .nav-links a,.cr-dark header.nav .nav-cart button,.cr-dark header.nav .nav-burger{color:#ffffff}
+.cr-dark header.nav .nav-links a::after{background:#ffffff}
+.cr-dark header.nav .nav-cart button{border-color:rgba(255,255,255,.4)}
+
+/* ---------- the story: loose lines at different depths ----------
+   No blocks and no column. Each line sits at its own place across the page
+   (--x, --w in % of the page width, --g = space above in svh) and chapter.js
+   moves it at its own speed (data-p), so the words pass like layers.
+   Photos sit further back and drift slower. */
+.rf{position:relative;max-width:1440px;margin:0 auto;padding:0 var(--pad);overflow-x:clip}
+.rf-pg{position:relative;padding:22svh 0 4svh}
+.rf-cover{min-height:100svh;padding-top:calc(var(--navh) + 18svh)}
+.rf-i{position:relative;z-index:1;display:block;margin:calc(var(--g) * 1svh) 0 0 calc(var(--x) * 1%);width:calc(var(--w) * 1%);will-change:translate}
+.rf-small{font-family:var(--sans);font-size:.95rem;color:var(--ax-mute);white-space:pre}
+.rf-h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,8.5vw,9rem);line-height:.86;letter-spacing:-.04em;white-space:nowrap}
+.rf-lede{font-size:1.1rem;line-height:1.6;color:var(--ax-soft)}
+.rf-h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,3.8vw,4.2rem);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.rf-big{font-size:clamp(2.6rem,5vw,5.6rem)}
+.rf-q{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5vw,5.6rem);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.rf-p{font-family:var(--serif);font-size:clamp(1.35rem,1.75vw,1.7rem);line-height:1.5;color:var(--ax-ink);text-wrap:pretty}
+.rf-def{font-size:clamp(1.2rem,1.5vw,1.45rem);color:var(--ax-soft)}
+.rf-ph{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);margin:0;aspect-ratio:var(--r,3/4);overflow:hidden;background:var(--ax-veil);z-index:0;will-change:translate}
+.rf-ph img{width:100%;height:100%;object-fit:cover;scale:1.12}
+/* the cover: one quiet picture drifts behind the title */
+.rf-cover .rf-ph{background:#1c1c1c}
+.rf-begin{display:inline-flex !important;align-items:center;gap:1rem;width:auto !important;font-size:.98rem;color:var(--ax-ink);text-decoration:none}
+.rf-begin i{position:relative;display:block;width:1px;height:46px;background:var(--ax-line);overflow:hidden}
+.rf-begin i::after{content:"";position:absolute;left:0;top:0;width:1px;height:45%;background:var(--ax-ink);animation:rfFall 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.rf-begin:hover{text-decoration:underline;text-underline-offset:.3em}
+@keyframes rfFall{from{transform:translateY(-100%)}to{transform:translateY(230%)}}
+@media (prefers-reduced-motion:reduce){.rf-begin i::after{animation:none;height:100%}}
+
+/* ---------- the end ---------- */
+.cr-end{background:var(--ax-ink);color:#ffffff;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(16px,2vw,32px);align-items:center;
+  padding:var(--sec) max(var(--pad),calc((100vw - 1400px) / 2 + var(--pad)))}
+.cr-end-copy{grid-column:2/7}
+.cr-end .cr-kicker{color:rgba(255,255,255,.6)}
+.cr-end-h{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,5vw,5.4rem);line-height:.98;letter-spacing:-.025em;margin:.8rem 0 0;text-wrap:balance}
+.cr-end-copy>p:not(.cr-kicker){margin:1.6rem 0 0;max-width:28rem;font-size:1.08rem;line-height:1.65;color:rgba(255,255,255,.76)}
+.cr-end-fig{grid-column:8/12;margin:0;aspect-ratio:4/5;overflow:hidden;background:#262626}
+.cr-end-fig img{width:100%;height:100%;object-fit:cover}
+.cr-next-ch{margin-top:clamp(48px,8vh,88px);padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cr-next-ch p{margin:0;font-size:.95rem;color:rgba(255,255,255,.62)}
+.cr-next-ch p:first-child{font-family:var(--serif);font-size:1.4rem;color:#ffffff}
+
+/* ---------- how it was made ---------- */
+.cr-make{padding:var(--sec) 0;background:var(--ax-paper)}
+.cr-make-head{max-width:1400px;margin:0 auto clamp(48px,8vh,88px);padding:0 var(--pad)}
+.cr-make-head p{margin:1.2rem 0 0;max-width:30rem;font-size:1.06rem;line-height:1.6;color:var(--ax-soft)}
+.cr-make-row{list-style:none;max-width:1400px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,6vh,64px) clamp(16px,2vw,32px)}
+.cr-make-row figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--ax-veil)}
+.cr-make-row img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--out)}
+.cr-make-row li:hover img{transform:scale(1.04)}
+.cr-make-row li:nth-child(4n+2),.cr-make-row li:nth-child(4n+4){margin-top:clamp(32px,6vh,72px)}
+.cr-make-row p{margin:1rem 0 0;font-size:.98rem;line-height:1.55;color:var(--ax-soft)}
+.cr-make-row b{display:block;margin-bottom:.2rem;font-family:var(--serif);font-weight:500;font-size:1.4rem;color:var(--ax-ink)}
+
+
+/* ---------- smaller screens ---------- */
+@media (max-width:960px){
+  .cr-end{grid-template-columns:1fr;gap:3rem}
+  .cr-end-copy,.cr-end-fig{grid-column:1}
+  .cr-end-fig{max-width:480px}
+  .cr-make-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cr-make-row li:nth-child(n){margin-top:0}
+  .cr-make-row li:nth-child(even){margin-top:clamp(32px,6vh,56px)}
+}
+@media (max-width:760px){
+  /* phones: the same loose placement, pulled closer to the edge */
+  .rf-pg{padding-top:14svh}
+  .rf-cover{min-height:88svh;padding-top:calc(var(--navh) + 14svh)}
+  .rf-i{margin-left:calc(var(--x) * .4%);width:calc(100% - var(--x) * .4%)}
+  .rf-p{width:calc(88% - var(--x) * .4%);font-size:1.25rem}
+  .rf-h2,.rf-big{font-size:clamp(2.1rem,9vw,2.8rem);white-space:normal}
+  .rf-q{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .rf-h1{font-size:clamp(3rem,14vw,4rem)}
+  .rf-ph{position:relative;left:auto;top:auto;display:block;width:min(88%,max(36%,calc(var(--w) * 2.4%)));margin:0 0 4svh calc(var(--x) * .6%)}
+  .rf-cover .rf-ph{position:absolute;margin:0}
+  .rf-cover .cv-1{left:auto;right:0;top:auto;bottom:0;width:60%}
+}
+
+/* the last line of the story gets room to land before the end */
+#p8{padding-bottom:32svh}
+@media (max-width:760px){#p8{padding-bottom:22svh}}

@@ -1,0 +1,124 @@
+{
+  "sections": {
+    "intro": {
+      "type": "about-intro",
+      "settings": {}
+    },
+    "verbs": {
+      "type": "verbs",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "verb",
+          "settings": {
+            "verb": "Write",
+            "text": "A short chapter is written first. The story always comes before the shirt.",
+            "asset": "drafting.jpg",
+            "alt": "Drafting a chapter by hand at a drawing table"
+          }
+        },
+        "b1": {
+          "type": "verb",
+          "settings": {
+            "verb": "Distill",
+            "text": "One image from the story is chosen: a single mark that carries the whole chapter.",
+            "asset": "making-03.jpg",
+            "alt": "The ripple mark printed across the back of a black shirt"
+          }
+        },
+        "b2": {
+          "type": "verb",
+          "settings": {
+            "verb": "Print",
+            "text": "The mark is screen-printed once per garment. Fifty shirts per size, no more.",
+            "asset": "print-screen.jpg",
+            "alt": "A printing screen held up to the light"
+          }
+        },
+        "b3": {
+          "type": "verb",
+          "settings": {
+            "verb": "Release",
+            "text": "Chapter and garment go live together. When it sells out, it closes for good.",
+            "asset": "sample-folded.jpg",
+            "alt": "Folded shirts with the After. neck print"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "figs": {
+      "type": "figures",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "fig",
+          "settings": {
+            "n": "2026",
+            "what": "Founded"
+          }
+        },
+        "b1": {
+          "type": "fig",
+          "settings": {
+            "n": "1",
+            "what": "Chapter so far"
+          }
+        },
+        "b2": {
+          "type": "fig",
+          "settings": {
+            "n": "50",
+            "what": "Pieces per size"
+          }
+        },
+        "b3": {
+          "type": "fig",
+          "settings": {
+            "n": "0",
+            "what": "Restocks, ever"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "worn": {
+      "type": "worn",
+      "settings": {
+        "heading": "Worked slowly, by hand.",
+        "text": "Before it is ever printed. These are the first fifty, in the world.",
+        "asset_1": "making-05.jpg",
+        "caption_1": "White, front",
+        "asset_2": "sample-worn-veil.jpg",
+        "caption_2": "Black, front",
+        "asset_3": "making-07.jpg",
+        "caption_3": "White, the ripple",
+        "asset_4": "open-visual.jpg",
+        "caption_4": "Black and white, side by side",
+        "asset_5": "making-02.jpg",
+        "caption_5": "Black, turned"
+      }
+    },
+    "notify": {
+      "type": "notify",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "verbs",
+    "figs",
+    "worn",
+    "notify"
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  { "name": "theme_info", "theme_name": "After", "theme_version": "1.0.0", "theme_author": "Studio After", "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes", "theme_support_url": "https://help.shopify.com/" },
+  { "name": "Brand", "settings": [
+    { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+    { "type": "url", "id": "shirt_url", "label": "Link to the current shirt", "info": "Used by the empty cart. For example /products/the-after-chapter-01" },
+    { "type": "text", "id": "share_description", "label": "Share description", "default": "Stories you can wear. Read a chapter for free, then own the shirt printed once with its mark." },
+    { "type": "image_picker", "id": "share_image", "label": "Share image" }
+  ] }
+]

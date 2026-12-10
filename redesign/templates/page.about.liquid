@@ -1,0 +1,90 @@
+<main class="ab" id="main">
+
+  <!-- who we are -->
+  <section class="ab-intro" aria-labelledby="abTitle">
+    <div class="ab-intro-copy">
+      <h1 class="ab-h1 reveal" id="abTitle">Not a clothing brand. Stories you can wear.</h1>
+      <p class="ab-lede reveal">After is built one chapter at a time, by people who'd rather tell you one true thing slowly than a hundred things fast. There is no season calendar and no drop schedule. A chapter is released when it's finished, not before.</p>
+      <p class="ab-mantra reveal">Read it. Wear it. Keep it.</p>
+    </div>
+    <figure class="ab-intro-fig reveal"><img src="{{ 'about-desk.jpg' | asset_url }}" width="1200" height="1500" alt="A typewriter on a desk at night, a page in the roller, lit by a desk lamp and a candle." fetchpriority="high"></figure>
+  </section>
+
+  <!-- how a chapter becomes a shirt -->
+  <section class="ab-process" aria-labelledby="abProcTitle">
+    <figure class="ab-process-fig reveal">
+      <img src="{{ 'the-after-lifestyle-drafting.jpg' | asset_url }}" width="1086" height="1448" alt="A man at a drafting table in the After. tee, a ruler and pencil in hand." loading="lazy">
+      <figcaption>Every chapter is worked over slowly, by hand, before it's ever printed.</figcaption>
+    </figure>
+    <div class="ab-process-copy">
+      <h2 class="ax-h2 reveal" id="abProcTitle">How a chapter becomes a shirt</h2>
+      <ol class="ab-steps">
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5.6c0-.9.7-1.6 1.6-1.6h9.8c.4 0 .8.2 1.1.5l2.4 2.4c.3.3.5.7.5 1.1v11.5c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+          <h3>Write</h3>
+          <p>A short chapter is written first. The story always comes before the shirt.</p>
+        </li>
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.3" opacity=".55"/><circle cx="12" cy="12" r="10.6" opacity=".3"/></svg></span>
+          <h3>Distill</h3>
+          <p>One image from the story is chosen: a single mark that carries the whole chapter.</p>
+        </li>
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l-4 3.2 2.4 2.4L8 8v12h8V8l1.6 1.6L20 7.2 16 4l-2 1.6h-4L8 4z"/></svg></span>
+          <h3>Print</h3>
+          <p>The mark is screen-printed once per garment. Fifty shirts per size, no more.</p>
+        </li>
+        <li class="reveal">
+          <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5l8-4 8 4-8 4-8-4z"/><path d="M4 8.5v7l8 4 8-4v-7"/><path d="M12 12.5v7"/></svg></span>
+          <h3>Release</h3>
+          <p>Chapter and shirt go live together. When it sells out, it closes for good.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- questions -->
+  <section class="ax-faq" id="faq" aria-labelledby="faqTitle">
+    <header class="ax-head">
+      <h2 class="ax-h2 reveal" id="faqTitle">What to know first</h2>
+    </header>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">How limited is limited?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>Exactly fifty pieces per size, per chapter. When a size sells out it's marked on the shirt and never restocked. The count under the size buttons is live.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Which sizes are there?<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>The sizes shown on the shirt, cut as a relaxed unisex fit. Open the size guide for chest and length in inches before you buy.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Shipping and delivery<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>Orders ship within 2 business days and arrive in 3 to 7 days, depending on where you are. Every shirt travels in packaging made as part of the chapter.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Care<span class="plus" aria-hidden="true"></span></button>
+        <div class="faq-a"><p>Cold wash, inside out, hang dry. The cotton is stone-washed before printing, so it's meant to soften with time rather than be babied.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the numbers -->
+  <section class="ab-stats" aria-label="After in numbers">
+    <dl>
+      <div class="reveal"><dt>2026</dt><dd>Founded</dd></div>
+      <div class="reveal"><dt>01</dt><dd>Chapters released</dd></div>
+      <div class="reveal"><dt>50</dt><dd>Pieces per size</dd></div>
+      <div class="reveal"><dt>0</dt><dd>Restocks, ever</dd></div>
+    </dl>
+  </section>
+
+  <!-- where to go next -->
+  <section class="ab-next" aria-labelledby="abNextTitle">
+    <h2 class="ax-h2 reveal" id="abNextTitle">Start with Chapter 01.</h2>
+    <div class="ab-ctas reveal">
+      <a class="ax-btn ab-btn-light" href="/pages/chapter-01">Read the chapter</a>
+      <a class="ax-link ab-link-light" href="{{ routes.root_url }}#artifact">Own the shirt</a>
+    </div>
+  </section>
+
+</main>

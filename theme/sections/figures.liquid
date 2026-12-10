@@ -1,0 +1,13 @@
+<section class="sec" aria-label="{{ section.settings.label | escape }}">
+  <div class="figs" data-rise>
+    {%- for b in section.blocks -%}<div {{ b.shopify_attributes }}><b>{{ b.settings.n }}</b><span>{{ b.settings.what }}</span></div>{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Figures",
+  "settings": [ { "type": "text", "id": "label", "label": "Name for screen readers", "default": "After in four numbers" } ],
+  "blocks": [ { "type": "fig", "name": "Figure", "settings": [ { "type": "text", "id": "n", "label": "Number" }, { "type": "text", "id": "what", "label": "What it counts" } ] } ],
+  "presets": [ { "name": "Figures" } ]
+}
+{% endschema %}

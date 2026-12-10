@@ -1,0 +1,66 @@
+{%- liquid
+  assign p = product
+  assign v = p.selected_or_first_available_variant
+  assign colour = 'Black'
+  for o in p.options_with_values
+    assign n = o.name | downcase
+    if n contains 'colo'
+      assign colour = v.options[forloop.index0]
+    endif
+  endfor
+  assign c = colour | handleize
+-%}
+<section class="pd">
+  <div class="pd__stage" aria-label="Pictures of {{ p.title | escape }}">
+    {%- for o in p.options_with_values -%}
+      {%- assign n = o.name | downcase -%}
+      {%- if n contains 'colo' -%}
+        {%- for val in o.values -%}
+          {%- assign vc = val | handleize -%}
+          {%- if vc == c -%}{%- assign on = 'is-on' -%}{%- else -%}{%- assign on = '' -%}{%- endif -%}
+          {%- render 'stage-image', colour: val, view: 'front', product: p, class: on, eager: forloop.first -%}
+          {%- render 'stage-image', colour: val, view: 'back', product: p -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <div class="pd__views" role="group" aria-label="View">
+      <button type="button" data-view="front" aria-pressed="true">Front</button>
+      <button type="button" data-view="back" aria-pressed="false">Back</button>
+      <button type="button" data-view="near" aria-pressed="false">The mark, close</button>
+    </div>
+  </div>
+
+  <div class="pd__info">
+    <div>
+      <h1 class="pd__t">{{ section.settings.title_override | default: p.title }}</h1>
+      <p class="pd__sub soft">{{ section.settings.subtitle }}</p>
+    </div>
+    <p class="pd__price num" data-price>{{ v.price | money_without_trailing_zeros }}</p>
+    {%- render 'product-form', product: p, edition: section.settings.edition, label: section.settings.label, ctx: 'main' -%}
+    <div class="pd__desc">{{ section.settings.story | default: p.description }}</div>
+    <dl class="pd__facts">
+      <div><dt>Fit</dt><dd>Relaxed, unisex</dd></div>
+      <div><dt>Edition</dt><dd>{{ section.settings.edition }} per size, no restock</dd></div>
+      <div><dt>Shipping</dt><dd>3 to 7 days, worldwide</dd></div>
+      <div><dt>Returns</dt><dd>14 days, unworn</dd></div>
+    </dl>
+    {%- render 'size-guide', product: p, rows: section.settings.sizes -%}
+    <details class="pd__more"><summary>Care</summary><p class="small" style="margin-top:8px">Cold wash, inside out, hang dry. It is stone-washed before printing, so it softens with time rather than needing to be babied.</p></details>
+    <a class="link" href="{{ section.settings.read_url }}">Read the chapter this came from</a>
+  </div>
+</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ p.title | json }},"image":{{ p.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},"offers":{"@type":"Offer","priceCurrency":{{ cart.currency.iso_code | json }},"price":{{ v.price | divided_by: 100.0 | json }},"availability":"https://schema.org/{% if v.available %}InStock{% else %}SoldOut{% endif %}"}}</script>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "title_override", "label": "Title on the page", "info": "Leave empty to use the product title." , "default": "The After." },
+    { "type": "text", "id": "subtitle", "label": "Line under the title", "default": "The artifact from the first chapter" },
+    { "type": "richtext", "id": "story", "label": "Description", "default": "<p>Heavyweight cotton, garment-dyed and stone-washed. The mark on the chest is the ripple from the story’s final page, screen-printed once per shirt and never reprinted.</p>" },
+    { "type": "range", "id": "edition", "label": "Edition per size", "min": 10, "max": 100, "step": 5, "default": 50 },
+    { "type": "text", "id": "label", "label": "Button", "default": "Own Chapter 01" },
+    { "type": "textarea", "id": "sizes", "label": "Size guide", "info": "One size per line: size, chest, length. Sizes the product does not sell are hidden.", "default": "S,38,27\nM,41,28\nL,44,29\nXL,47,30\nXXL,50,31" },
+    { "type": "url", "id": "read_url", "label": "Chapter link", "default": "/pages/chapter-01" }
+  ]
+}
+{% endschema %}

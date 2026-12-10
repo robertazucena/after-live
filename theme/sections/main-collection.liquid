@@ -1,0 +1,35 @@
+<section class="arc" aria-labelledby="arc-h">
+  <div class="arc__h">
+    <h1 class="h-xl" id="arc-h">{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.text }}</p>
+  </div>
+  <ol class="arc__list">
+    {%- assign shown = 0 -%}
+    {%- for p in collection.products -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a class="arc__row is-open" href="{{ p.url }}">
+        <span class="n" aria-hidden="true">{{ shown | prepend: '0' | slice: -2, 2 }}</span>
+        <span class="t">{{ p.title | split: ' — ' | first }}</span>
+        {%- render 'stage-image', colour: 'Black', view: 'front', product: p -%}
+        <span class="s">{{ p.price | money_without_trailing_zeros }}<br><span class="soft">{% if p.available %}Open{% else %}Closed for good{% endif %}</span></span>
+      </a></li>
+    {%- endfor -%}
+    {%- for b in section.blocks -%}
+      <li class="arc__row is-sealed" {{ b.shopify_attributes }}>
+        <span class="n" aria-hidden="true">{{ b.settings.num }}</span>
+        <span class="t">{% if b.settings.name != blank %}{{ b.settings.name }}{% else %}<span aria-hidden="true"></span><span class="vh">Untitled</span>{% endif %}</span>
+        <span class="s soft">Sealed</span>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+{% schema %}
+{
+  "name": "Archive",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The archive" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Nine chapters, released one at a time. Each carries its own keyword; future ones stay sealed until their release, and a chapter that sells out closes for good." }
+  ],
+  "blocks": [ { "type": "sealed", "name": "Sealed chapter", "settings": [ { "type": "text", "id": "num", "label": "Number", "default": "02" }, { "type": "text", "id": "name", "label": "Keyword (leave empty to hide)" } ] } ]
+}
+{% endschema %}

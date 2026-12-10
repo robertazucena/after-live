@@ -1,0 +1,265 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-specimen",
+      "settings": {
+        "title": "The After.",
+        "product": "the-after-chapter-01",
+        "read_url": "/pages/chapter-01",
+        "say": "The first chapter of After: a short story you read for free, then a shirt printed once with the mark it leaves. Fifty per size, never restocked."
+      },
+      "blocks": {
+        "b0": {
+          "type": "chapter",
+          "settings": {
+            "num": "01",
+            "name": "The After.",
+            "state": "open",
+            "fact": "<b>The After.</b> Heavyweight cotton, ₱1,111, fifty per size."
+          }
+        },
+        "b1": {
+          "type": "chapter",
+          "settings": {
+            "num": "02",
+            "name": "Anchor",
+            "state": "sealed"
+          }
+        },
+        "b2": {
+          "type": "chapter",
+          "settings": {
+            "num": "03",
+            "name": "Seven more",
+            "state": "sealed"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "say": {
+      "type": "statement",
+      "settings": {}
+    },
+    "pair": {
+      "type": "pair",
+      "settings": {
+        "product": "the-after-chapter-01"
+      }
+    },
+    "worn": {
+      "type": "worn",
+      "settings": {
+        "asset_3": "artifact-closeup.jpg",
+        "caption_3": "The mark, close"
+      }
+    },
+    "verbs": {
+      "type": "verbs",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "verb",
+          "settings": {
+            "verb": "Write",
+            "text": "A short chapter is written first. The story always comes before the shirt.",
+            "asset": "drafting.jpg",
+            "alt": "Drafting a chapter by hand at a drawing table"
+          }
+        },
+        "b1": {
+          "type": "verb",
+          "settings": {
+            "verb": "Distill",
+            "text": "One image from the story is chosen: a single mark that carries the whole chapter.",
+            "asset": "making-03.jpg",
+            "alt": "The ripple mark printed across the back of a black shirt"
+          }
+        },
+        "b2": {
+          "type": "verb",
+          "settings": {
+            "verb": "Print",
+            "text": "The mark is screen-printed once per garment. Fifty shirts per size, no more.",
+            "asset": "print-screen.jpg",
+            "alt": "A printing screen held up to the light"
+          }
+        },
+        "b3": {
+          "type": "verb",
+          "settings": {
+            "verb": "Release",
+            "text": "Chapter and garment go live together. When it sells out, it closes for good.",
+            "asset": "sample-folded.jpg",
+            "alt": "Folded shirts with the After. neck print"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "details": {
+      "type": "details",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "row",
+          "settings": {
+            "name": "Fit",
+            "value": "Relaxed, unisex",
+            "more": "Cut loose through the body and sleeve. The size guide beside the size choice has chest and length for each size.",
+            "asset": "making-02.jpg",
+            "alt": "Black Chapter 01 shirt worn loose"
+          }
+        },
+        "b1": {
+          "type": "row",
+          "settings": {
+            "name": "Edition",
+            "value": "50 per size",
+            "more": "One run per size. When a size sells out it is marked as gone and never printed again.",
+            "asset": "sample-rack.jpg",
+            "alt": "Black and white shirts on hangers with After. labels"
+          }
+        },
+        "b2": {
+          "type": "row",
+          "settings": {
+            "name": "Cloth",
+            "value": "Heavyweight cotton",
+            "more": "Garment-dyed and stone-washed before printing, so it arrives soft and keeps softening.",
+            "asset": "sample-worn-veil.jpg",
+            "alt": "Black Chapter 01 shirt, worn"
+          }
+        },
+        "b3": {
+          "type": "row",
+          "settings": {
+            "name": "The mark",
+            "value": "Printed once",
+            "more": "The ripple from the story’s final page: After. on the chest, the mark across the back.",
+            "asset": "making-04.jpg",
+            "alt": "The ripple mark printed across the back of a black shirt"
+          }
+        },
+        "b4": {
+          "type": "row",
+          "settings": {
+            "name": "Shipping",
+            "value": "3 to 7 days, worldwide",
+            "more": "Orders leave within 2 business days, packed as part of the chapter rather than as an afterthought.",
+            "asset": "making-06.jpg",
+            "alt": "White Chapter 01 shirt, side"
+          }
+        },
+        "b5": {
+          "type": "row",
+          "settings": {
+            "name": "Returns",
+            "value": "14 days, unworn",
+            "more": "Send it back unworn within 14 days of delivery.",
+            "asset": "making-08.jpg",
+            "alt": "White Chapter 01 shirt, worn seated"
+          }
+        },
+        "b6": {
+          "type": "row",
+          "settings": {
+            "name": "Care",
+            "value": "Cold, inside out",
+            "more": "Cold wash, inside out, hang dry. It is meant to soften with time, not to be babied.",
+            "asset": "sample-worn-stairs.jpg",
+            "alt": "White Chapter 01 shirt worn on a stairway"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "q",
+          "settings": {
+            "q": "How limited is “limited edition”?",
+            "a": "Exactly fifty pieces per size, per chapter. When a size sells out it is marked as gone and never restocked. The count on the shirt’s page is live."
+          }
+        },
+        "b1": {
+          "type": "q",
+          "settings": {
+            "q": "What sizes are there?",
+            "a": "S, M, XL and XXL, cut as a relaxed unisex fit. The size guide beside the size choice gives the chest and length of each."
+          }
+        },
+        "b2": {
+          "type": "q",
+          "settings": {
+            "q": "How long does shipping take?",
+            "a": "Orders ship within 2 business days and arrive in 3 to 7 days, depending on where you are. Every shirt travels in packaging made as part of the chapter."
+          }
+        },
+        "b3": {
+          "type": "q",
+          "settings": {
+            "q": "How do I care for it?",
+            "a": "Cold wash, inside out, hang dry. The shirt is stone-washed before printing, so it is meant to soften with time."
+          }
+        },
+        "b4": {
+          "type": "q",
+          "settings": {
+            "q": "Can I return it?",
+            "a": "Yes, within 14 days of delivery, as long as it is unworn."
+          }
+        },
+        "b5": {
+          "type": "q",
+          "settings": {
+            "q": "Will a sold-out size come back?",
+            "a": "No. Each chapter is printed in one run. When it closes it stays closed, the way a finished chapter cannot be rewritten."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "notify": {
+      "type": "notify",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "say",
+    "pair",
+    "worn",
+    "verbs",
+    "details",
+    "faq",
+    "notify"
+  ]
+}

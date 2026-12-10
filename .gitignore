@@ -1,0 +1,7 @@
+node_modules/
+preview/
+.taste-skill/
+*.zip
+src-media/raw/
+.DS_Store
+src-media/video/raw/

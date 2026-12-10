@@ -1,0 +1,32 @@
+<div class="cd" aria-hidden="true">
+  <button class="cd__veil" type="button" data-cart-close tabindex="-1" aria-label="Close your chapter"></button>
+  <aside class="cd__panel" role="dialog" aria-modal="true" aria-labelledby="cd-title">
+    <div class="cd__hd"><h2 id="cd-title">Your chapter</h2><button class="cd__x" type="button" data-cart-close>Close</button></div>
+    <div class="cd__body">
+      {%- if cart.item_count == 0 -%}
+        <div class="cd__empty"><p>Nothing owned yet.</p><p class="soft" style="margin-top:8px">The story is still just a story.</p><p style="margin-top:24px"><a class="btn" href="{{ settings.shirt_url | default: routes.all_products_collection_url }}">See Chapter 01</a></p></div>
+      {%- else -%}
+        <div class="lines">
+          {%- for it in cart.items -%}
+            <div class="line">
+              {%- if it.image -%}{{ it.image | image_url: width: 200 | image_tag: width: 96, height: 96, loading: 'lazy', alt: '' }}{%- else -%}<span></span>{%- endif -%}
+              <div>
+                <a class="line__t" href="{{ it.url }}">{{ it.product.title }}</a>
+                <p class="line__v">{{ it.variant.title }}</p>
+                <div class="qty"><button type="button" data-q="{{ forloop.index }}" data-to="{{ it.quantity | minus: 1 }}" aria-label="One fewer">−</button><output>{{ it.quantity }}</output><button type="button" data-q="{{ forloop.index }}" data-to="{{ it.quantity | plus: 1 }}" aria-label="One more">+</button></div>
+              </div>
+              <div style="text-align:right"><p class="num">{{ it.final_line_price | money }}</p><button class="rm" type="button" data-q="{{ forloop.index }}" data-to="0">Remove</button></div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="cd__ft"{% if cart.item_count == 0 %} hidden{% endif %}>
+      <div class="sum__row"><span>Subtotal</span><b class="num" data-subtotal>{{ cart.total_price | money }}</b></div>
+      <p class="small soft">Shipping is worked out at checkout. Ships in 2 business days.</p>
+      <form action="{{ routes.cart_url }}" method="post"><button class="btn btn--wide" type="submit" name="checkout">Check out</button></form>
+      <a class="link small" href="{{ routes.cart_url }}">View the full cart</a>
+    </div>
+  </aside>
+  <template id="cd-empty"><div class="cd__empty"><p>Nothing owned yet.</p><p class="soft" style="margin-top:8px">The story is still just a story.</p><p style="margin-top:24px"><a class="btn" href="{{ settings.shirt_url | default: routes.all_products_collection_url }}">See Chapter 01</a></p></div></template>
+</div>

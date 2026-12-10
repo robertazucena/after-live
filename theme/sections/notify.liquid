@@ -1,0 +1,33 @@
+<section class="sec is-cloth" id="notify" aria-labelledby="nt-h-{{ section.id }}">
+  <div class="notify" data-rise>
+    <div class="notify__h">
+      <h2 class="h-l" id="nt-h-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <p class="soft" style="margin-top:18px;max-width:30em">{{ section.settings.text }}</p>
+    </div>
+    {%- form 'customer', class: 'notify__f' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="h-m" role="status">{{ section.settings.done }}</p>
+      {%- else -%}
+        <label class="vh" for="nt-{{ section.id }}">Email address</label>
+        <div class="field">
+          <input id="nt-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" placeholder="Email address" required>
+          <button class="btn" type="submit">Tell me</button>
+        </div>
+        {%- if form.errors -%}<p class="msg" role="alert">Check the email address: {{ form.errors.messages['email'] | default: 'it could not be saved.' }}</p>{%- endif -%}
+        <p class="msg soft">One email, only when a new chapter is ready to read.</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Next chapter sign-up",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Stay for the next chapter." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "No drop calendar and no offers. Chapter 02, Anchor, is sealed until it is finished." },
+    { "type": "text", "id": "done", "label": "Thank-you line", "default": "You’re on the list. See you at Chapter 02." }
+  ],
+  "presets": [ { "name": "Next chapter sign-up" } ]
+}
+{% endschema %}

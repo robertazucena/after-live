@@ -1,0 +1,6 @@
+{%- comment -%} The edition ledger: fifty marks for the chosen size. Filled marks are copies already owned; the open one would be yours. {%- endcomment -%}
+<div class="ledger" aria-live="polite">
+  <div class="ledger__top"><b>The edition</b><span data-left class="num">{{ edition }} printed</span></div>
+  <div class="ledger__grid" aria-hidden="true">{% for i in (1..edition) %}<i></i>{% endfor %}</div>
+  <p class="ledger__note">One run of {{ edition }} per size, never reprinted.</p>
+</div>

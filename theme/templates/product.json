@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "worn": {
+      "type": "worn",
+      "settings": {
+        "heading": "Worn",
+        "asset_1": "sample-worn-wall.jpg",
+        "caption_1": "Black, front",
+        "asset_2": "making-04.jpg",
+        "caption_2": "The ripple, back",
+        "asset_3": "artifact-closeup.jpg",
+        "caption_3": "The mark, close",
+        "asset_4": "sample-folded.jpg",
+        "caption_4": "Folded, with the neck print",
+        "asset_5": "sample-worn-garden.jpg",
+        "caption_5": "White, front"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "q",
+          "settings": {
+            "q": "How limited is “limited edition”?",
+            "a": "Exactly fifty pieces per size, per chapter. When a size sells out it is marked as gone and never restocked. The count on the shirt’s page is live."
+          }
+        },
+        "b1": {
+          "type": "q",
+          "settings": {
+            "q": "What sizes are there?",
+            "a": "S, M, XL and XXL, cut as a relaxed unisex fit. The size guide beside the size choice gives the chest and length of each."
+          }
+        },
+        "b2": {
+          "type": "q",
+          "settings": {
+            "q": "How long does shipping take?",
+            "a": "Orders ship within 2 business days and arrive in 3 to 7 days, depending on where you are. Every shirt travels in packaging made as part of the chapter."
+          }
+        },
+        "b3": {
+          "type": "q",
+          "settings": {
+            "q": "How do I care for it?",
+            "a": "Cold wash, inside out, hang dry. The shirt is stone-washed before printing, so it is meant to soften with time."
+          }
+        },
+        "b4": {
+          "type": "q",
+          "settings": {
+            "q": "Can I return it?",
+            "a": "Yes, within 14 days of delivery, as long as it is unworn."
+          }
+        },
+        "b5": {
+          "type": "q",
+          "settings": {
+            "q": "Will a sold-out size come back?",
+            "a": "No. Each chapter is printed in one run. When it closes it stays closed, the way a finished chapter cannot be rewritten."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "notify": {
+      "type": "notify",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "worn",
+    "faq",
+    "notify"
+  ]
+}

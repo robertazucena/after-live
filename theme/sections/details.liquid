@@ -1,0 +1,36 @@
+<section class="sec" aria-labelledby="dl-h-{{ section.id }}">
+  <div class="dl">
+    <div class="dl__fig">
+      {%- for b in section.blocks -%}
+        {%- if forloop.first -%}{%- assign c = 'is-on' -%}{%- else -%}{%- assign c = '' -%}{%- endif -%}
+        {%- render 'pic', img: b.settings.image, asset: b.settings.asset, alt: b.settings.alt, w: 1200, h: 1500, cls: c, sizes: '(max-width: 760px) 100vw, 40vw' -%}
+      {%- endfor -%}
+    </div>
+    <div class="dl__list">
+      <h2 class="h-l" id="dl-h-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- for b in section.blocks -%}
+        <button class="dl__row" type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" {{ b.shopify_attributes }}>
+          <span class="dl__top"><span class="dl__name">{{ b.settings.name }}</span><span class="dl__val">{{ b.settings.value }}</span></span>
+          <span class="dl__more"><p>{{ b.settings.more }}</p></span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Details",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "The details" } ],
+  "blocks": [
+    { "type": "row", "name": "Detail", "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "value", "label": "Short value" },
+      { "type": "textarea", "id": "more", "label": "Three lines" },
+      { "type": "image_picker", "id": "image", "label": "Photograph" },
+      { "type": "text", "id": "asset", "label": "Theme photo" },
+      { "type": "text", "id": "alt", "label": "Photo description" }
+    ] }
+  ],
+  "presets": [ { "name": "Details" } ]
+}
+{% endschema %}

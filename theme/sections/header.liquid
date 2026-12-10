@@ -1,0 +1,22 @@
+<header class="hd">
+  <a class="hd__mark" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, home">After.</a>
+  <nav class="hd__nav" aria-label="Main">
+    {%- for l in section.settings.menu.links -%}
+      <a href="{{ l.url }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.title }}</a>
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">Chapters</a>
+      <a href="/pages/chapter-01">Read</a>
+      <a href="/pages/about">About</a>
+    {%- endfor -%}
+  </nav>
+  <a class="hd__cart" href="{{ routes.cart_url }}" data-cart-open>Cart (<span class="hd__count">{{ cart.item_count }}</span>)</a>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "class": "hd-wrap",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Three to four links read best. Chapters, Read, About." }
+  ]
+}
+{% endschema %}

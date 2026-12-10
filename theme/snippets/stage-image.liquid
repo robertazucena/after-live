@@ -1,0 +1,17 @@
+{%- comment -%}
+  The tee for a colour and view. Uses the theme's sharpened cut-outs (3x, smoothed edges)
+  for black and white; falls back to the product's own media for any other colour.
+  Params: colour, view (front|back), product, class, eager
+{%- endcomment -%}
+{%- assign c = colour | handleize -%}
+{%- if c == 'black' or c == 'white' -%}
+  <img src="{{ 'tee-' | append: c | append: '-' | append: view | append: '.webp' | asset_url }}" alt="Chapter 01 tee in {{ colour | downcase }}, {{ view }}" width="1848" height="2091" data-colour="{{ c }}" data-view="{{ view }}" class="{{ class }}"{% unless eager %} loading="lazy"{% endunless %} decoding="async">
+{%- else -%}
+  {%- for m in product.media -%}
+    {%- assign alt = m.alt | default: m.preview_image.src | downcase -%}
+    {%- if alt contains c and alt contains view -%}
+      {{ m.preview_image | image_url: width: 1600 | image_tag: data-colour: c, data-view: view, class: class, loading: 'lazy', alt: m.alt }}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

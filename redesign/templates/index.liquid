@@ -1,0 +1,251 @@
+{% comment %}
+  Home: one scroll page that tells Chapter 01, then sells it.
+  Order: opening reel, the shirt (buy), the statement, the chapter in four
+  pages, lookbook, Read/Feel/Own, chapters, about, questions, sign-up.
+  Product: handle below, options Color + Size in any order.
+  Photography and the reel are placeholders (Unsplash / Mixkit), swap later.
+{% endcomment %}
+{% assign product = all_products['the-after-chapter-01'] %}
+{% assign color_idx = 1 %}
+{% assign size_idx = 2 %}
+{% for opt in product.options %}
+  {% assign opt_down = opt | downcase %}
+  {% if opt_down contains 'color' %}{% assign color_idx = forloop.index %}{% endif %}
+  {% if opt_down contains 'size' %}{% assign size_idx = forloop.index %}{% endif %}
+{% endfor %}
+{% assign color_key = 'option' | append: color_idx %}
+{% assign size_key = 'option' | append: size_idx %}
+
+<script>
+  window.AFTER_PRODUCT = {
+    id: {{ product.id | json }},
+    variants: [
+      {% for variant in product.variants %}
+      { id: {{ variant.id | json }}, color: {{ variant[color_key] | json }}, size: {{ variant[size_key] | json }},
+        available: {{ variant.available | json }}, inventory_quantity: {{ variant.inventory_quantity | json }}, price: {{ variant.price | json }} }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  };
+  window.AFTER_IMAGES = {
+    black: { front: {{ 'tee-black-front.webp' | asset_url | json }}, back: {{ 'tee-black-back.webp' | asset_url | json }} },
+    white: { front: {{ 'tee-white-front.webp' | asset_url | json }}, back: {{ 'tee-white-back.webp' | asset_url | json }} }
+  };
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 180 130"><clipPath id="mkc"><rect width="180" height="78"/></clipPath><g fill="currentColor"><path clip-path="url(#mkc)" fill-rule="evenodd" d="M90 0a50 50 0 1 0 0 100a50 50 0 1 0 0-100zM90 0a38 38 0 1 1 0 76a38 38 0 1 1 0-76z"/><rect y="78" width="180" height="1.6"/><rect x="14" y="89" width="152" height="1.6" opacity=".72"/><rect x="26" y="100" width="128" height="1.6" opacity=".56"/><rect x="38" y="110" width="104" height="1.6" opacity=".42"/><rect x="52" y="119" width="76" height="1.6" opacity=".3"/><rect x="66" y="127" width="48" height="1.6" opacity=".18"/></g></symbol>
+</svg>
+
+<main class="ax-main" id="main">
+
+<!-- 1. Opening: the reel fills the screen, then shrinks and flies into the frame after "Few leave a mark." -->
+<section class="ax-hero" id="top">
+  <div class="ax-hero-fig">
+    <figure class="ax-reel">
+      <video id="axReel" src="{{ 'after-reel.mp4' | asset_url }}" poster="{{ 'after-reel.jpg' | asset_url }}" width="720" height="900" muted loop playsinline preload="metadata" aria-label="A black and white reel: ink falling, a dancer in haze, hands along a clothes rail, a needle, white tees on a rack, three figures, a man in a white tee at night, a studio shoot, a woman walking away."></video>
+    </figure>
+    <a class="ax-scroll" href="#artifact" aria-label="Scroll down"><span>Scroll</span><i aria-hidden="true"></i></a>
+    <div class="ax-hero-copy">
+      <h1 class="ax-h1" aria-label="Wear what remains."><span class="ln ln-a" aria-hidden="true">Wear what</span><span class="ln ln-b" aria-hidden="true">remains.</span></h1>
+      <p class="ax-lede rv">After is a short story you read, then a shirt you keep. Fifty per size, printed once, never again.</p>
+      <div class="ax-ctas rv">
+        <a href="#artifact" class="ax-btn">Own Chapter 01</a>
+        <a href="/pages/chapter-01" class="ax-link">Read the story first</a>
+      </div>
+      <ul class="ax-facts rv">
+        <li><b>₱1,111</b>Chapter 01</li>
+        <li><b>50</b>Per size</li>
+        <li><b>0</b>Restocks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The statement: words light up, frames change, then the camera pushes through the mark -->
+<section class="ax-pin ax-say" aria-label="What After believes">
+  <div class="ax-stage-pin">
+    <span class="ax-iris" aria-hidden="true"><svg class="g-mk ax-iris-mk"><use href="#mk"/></svg></span>
+    <p class="ax-say-big"><span>Everyone</span> <span class="say-i" aria-hidden="true"><b class="sf on"><img src="{{ 'say-face.jpg' | asset_url }}" width="440" height="200" alt="" loading="lazy" decoding="async"></b><b class="sf sf-d"><i class="g-wave"><i></i><i></i><i></i><i></i><i></i></i></b><b class="sf"><img src="{{ 'say-pair.jpg' | asset_url }}" width="440" height="200" alt="" loading="lazy" decoding="async"></b><b class="sf"><img src="{{ 'say-look.jpg' | asset_url }}" width="440" height="200" alt="" loading="lazy" decoding="async"></b></span> <span>makes</span> <span>noise.</span> <span>Few</span> <span>leave</span> <span>a</span> <span>mark.</span> <span class="say-i say-vid" aria-hidden="true"><b class="sf on"><video class="say-reel" src="{{ 'after-reel.mp4' | asset_url }}" poster="{{ 'after-reel.jpg' | asset_url }}" muted loop playsinline preload="metadata" tabindex="-1"></video></b></span> <span>After</span> <span>is</span> <span>the</span> <span>shape</span> <span>that</span> <span>stays.</span> <span class="say-i" aria-hidden="true"><b class="sf on"><img src="{{ 'say-tee-white.jpg' | asset_url }}" width="440" height="200" alt="" loading="lazy" decoding="async"></b><b class="sf sf-d"><span class="g-num">50</span></b><b class="sf"><img src="{{ 'say-rack.jpg' | asset_url }}" width="440" height="200" alt="" loading="lazy" decoding="async"></b><b class="sf sf-v"><span class="g-num">01</span></b></span></p>
+  </div>
+</section>
+
+<!-- 3. The shirt: choose and add to cart (kept from the original fold) -->
+<section class="ax-shop" id="artifact" aria-labelledby="shopTitle">
+  <div class="ax-shop-grid">
+    <div class="tee-stage ax-stage rv">
+      <div class="tee-tabs" id="teeTabs" aria-label="View">
+        <button class="active" data-view="front" type="button">Front</button>
+        <button data-view="back" type="button">Back</button>
+        <button data-view="detail" type="button">Detail</button>
+      </div>
+      <div class="tee-visual" id="teeVisual">
+        <img class="tee-photo active" id="teePhotoFront" src="{{ 'tee-black-front.webp' | asset_url }}" width="1848" height="2091" alt="The After. Chapter I, front: the wordmark, screen-printed.">
+        <img class="tee-photo" id="teePhotoBack" src="{{ 'tee-black-back.webp' | asset_url }}" width="1848" height="2091" alt="The After. Chapter I, back: the horizon mark." loading="lazy">
+      </div>
+      <p class="tee-caption" id="teeCaption">Front, the mark, screen-printed once</p>
+    </div>
+
+    <div class="ax-info">
+      <p class="ax-kicker rv">Chapter 01</p>
+      <h2 class="ax-title rv" id="shopTitle">The After.</h2>
+      <p class="ax-price rv" id="axPrice">₱1,111</p>
+      <p class="ax-desc rv">Heavyweight cotton, garment-dyed and stone-washed. The mark on the back is the ripple from the story's final page, printed once per shirt and never reprinted.</p>
+
+      <div class="ax-opt rv">
+        <div class="label-row"><span>Colour <b id="selectedColorLabel">Choose one</b></span></div>
+        <div class="color-grid" id="colorGrid"></div>
+      </div>
+
+      <div class="ax-opt size-select rv">
+        <div class="label-row"><span>Size <b id="selectedSizeLabel">Choose one</b></span><button class="size-guide-link" id="sizeGuideBtn" type="button" aria-expanded="false" aria-controls="sizeTable">Size guide</button></div>
+        <div class="size-grid" id="sizeGrid"></div>
+        <div class="size-table" id="sizeTable">
+          <table>
+            <thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead>
+            <tbody>
+              <tr data-s="S"><td>S</td><td>38</td><td>27</td></tr>
+              <tr data-s="M"><td>M</td><td>41</td><td>28</td></tr>
+              <tr data-s="L"><td>L</td><td>44</td><td>29</td></tr>
+              <tr data-s="XL"><td>XL</td><td>47</td><td>30</td></tr>
+              <tr data-s="XXL"><td>XXL</td><td>50</td><td>31</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="inventory-line" id="inventoryLine" aria-live="polite"></div>
+      </div>
+
+      <div class="own-cta rv">
+        <button class="ax-btn own-btn" id="ownBtn" type="button" disabled>
+          <span class="btn-icon-slot">
+            <svg class="shop-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 5.5V4a4 4 0 0 1 8 0v1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="2.3" y="5.5" width="11.4" height="9" rx="1.2" stroke="currentColor" stroke-width="1.4"/></svg>
+            <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="btn-label">Add to cart</span>
+        </button>
+        <span class="added-note" id="addedNote" role="status">Added. It's yours once you check out.</span>
+      </div>
+
+      <dl class="ax-specs rv">
+        <div><dt>Fit</dt><dd>Relaxed, unisex</dd></div>
+        <div><dt>Edition</dt><dd>50 per size, no restock</dd></div>
+        <div><dt>Shipping</dt><dd>3 to 7 days, worldwide</dd></div>
+        <div><dt>Fabric</dt><dd>Heavyweight cotton, stone-washed</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The chapter in four pages: a pinned reader. The stage holds still, each page
+     holds while it is read, then cross-fades to the next; the rail shows where you are.
+     Without the engine (phones, reduced motion) the four pages simply stack. -->
+<section class="ax-story" id="story" aria-labelledby="storyTitle">
+  <header class="ax-head">
+    <h2 class="ax-h2 rv" id="storyTitle">The chapter, in four pages.</h2>
+    <p class="rv">Chapter 01 is a short story in eight pages, free to read. Here are four of them, in order: life before, the moment it broke, what came after, and the mark it left.</p>
+  </header>
+
+  <div class="st" style="--n:4">
+    <div class="st-pin">
+      <article class="scene st-scene" aria-labelledby="st1">
+        <div class="scene-pics">
+          <figure class="scene-big st-big" data-p="-.06"><img src="{{ 'scene-once.jpg' | asset_url }}" width="1086" height="1448" alt="Two people in black After. tees against a plain grey wall, one standing, one seated with her chin on her hand." loading="lazy" decoding="async"></figure>
+          <figure class="scene-small st-small" data-p=".14"><img src="{{ 'scene-once-detail.jpg' | asset_url }}" width="1200" height="1600" alt="Close on the After. print across his chest." loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="scene-text st-copy">
+          <p class="st-beat">Before</p>
+          <h3 id="st1">Once</h3>
+          <p>There was a room full of noise, and a version of us that believed it would stay that way. We built routines like promises. We mistook momentum for permanence.</p>
+          <p class="scene-n">Page 01 of 08</p>
+        </div>
+      </article>
+
+      <article class="scene scene-r st-scene" aria-labelledby="st2">
+        <div class="scene-pics">
+          <figure class="scene-big st-big" data-p="-.06"><img src="{{ 'look-7.jpg' | asset_url }}" width="906" height="1208" alt="A young man in glasses and the black After. tee, a silver pendant on a chain, facing the camera." loading="lazy" decoding="async"></figure>
+          <figure class="scene-small st-small" data-p=".14"><img src="{{ 'look-8.jpg' | asset_url }}" width="974" height="1298" alt="A young woman in a black After. tee and light trousers, seated against a plain grey wall, smiling at the camera." loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="scene-text st-copy">
+          <p class="st-beat">The break</p>
+          <h3 id="st2">Then, it stopped</h3>
+          <p>Without ceremony. No sound announced it. Only its absence did, and the room was suddenly larger than anyone remembered.</p>
+          <p class="scene-n">Page 04 of 08</p>
+        </div>
+      </article>
+
+      <article class="scene st-scene" aria-labelledby="st3">
+        <div class="scene-pics">
+          <figure class="scene-big st-big" data-p="-.06"><img src="{{ 'look-3.jpg' | asset_url }}" width="936" height="1248" alt="A young couple in matching black After. tees, her head resting on his shoulder, both facing the camera." loading="lazy" decoding="async"></figure>
+          <figure class="scene-small st-small" data-p=".14"><img src="{{ 'the-after-artifact-closeup.jpg' | asset_url }}" width="1086" height="1448" alt="The After. wordmark on a black tee, close." loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="scene-text st-copy">
+          <p class="st-beat">After</p>
+          <h3 id="st3">What remains</h3>
+          <p>Not an echo. Not a scar. Something quieter, and still ours: the shape a thing leaves behind after it has finished changing you.</p>
+          <p class="scene-n">Page 07 of 08</p>
+        </div>
+      </article>
+
+      <article class="scene scene-r st-scene" aria-labelledby="st4">
+        <div class="scene-pics">
+          <figure class="scene-big st-big" data-p="-.06"><img src="{{ 'the-after-open-visual.jpg' | asset_url }}" width="1145" height="1374" alt="Two people on the rocks at dusk, the ripple mark on both shirts." loading="lazy" decoding="async"></figure>
+          <figure class="scene-small st-small scene-tee" data-p=".14"><img src="{{ 'tee-white-back.webp' | asset_url }}" width="1848" height="2091" alt="The back of the white tee with the ripple mark." loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="scene-text st-copy">
+          <p class="st-beat">The mark</p>
+          <h3 id="st4">The After.</h3>
+          <p>A single mark, faint but permanent. We printed it once, on fifty shirts per size, and then we closed the chapter.</p>
+          <p class="scene-n">Page 08 of 08</p>
+          <a href="/pages/chapter-01" class="ax-link ax-link-light">Read all eight pages</a>
+        </div>
+      </article>
+
+      <nav class="st-rail" aria-label="Story pages">
+        <span class="st-fill" aria-hidden="true"></span>
+        <button type="button" data-go="0"><b>Before</b>Once</button>
+        <button type="button" data-go="1"><b>The break</b>Then, it stopped</button>
+        <button type="button" data-go="2"><b>After</b>What remains</button>
+        <button type="button" data-go="3"><b>The mark</b>The After.</button>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Next chapter sign-up (the footer follows on the same black) -->
+<section class="ax-nl" id="next" aria-labelledby="nlTitle">
+  <div class="nl-art" aria-hidden="true">
+    <video class="nl-video" autoplay muted loop playsinline preload="auto" poster="{{ 'nl-silk.jpg' | asset_url }}" tabindex="-1" disablepictureinpicture>
+      <source src="{{ 'nl-silk.webm' | asset_url }}" type="video/webm">
+      <source src="{{ 'nl-silk.mp4' | asset_url }}" type="video/mp4">
+    </video>
+  </div>
+  <h2 class="ax-h2 rv" id="nlTitle">Stay for the next chapter.</h2>
+  <p class="rv">No drop calendar, no spam. One email, only when a new chapter is ready to be read.</p>
+  {% form 'customer' %}
+    <div class="nl-form rv">
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="sr-only" for="nlEmail">Email address</label>
+      <input id="nlEmail" type="email" name="contact[email]" placeholder="your@email.com" required autocomplete="email">
+      <button type="submit">Notify me</button>
+    </div>
+  {% endform %}
+  <p class="nl-note" id="nlNote" role="status">You're on the list. See you at Chapter 02.</p>
+</section>
+
+</main>
+
+{{ 'story.js' | asset_url | script_tag }}
+<script>
+/* the sign-up film loops forever, on every device. If the browser blocks
+   autoplay (e.g. iPhone Low Power Mode) it starts on the first tap or scroll. */
+(function(){var v=document.querySelector('.nl-video');if(!v)return;
+v.muted=true;v.loop=true;
+function go(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+v.addEventListener('ended',function(){v.currentTime=0;go()});
+/* a decode error never falls through to the next <source>, so fall back to the mp4 by hand */
+var mp4="{{ 'nl-silk.mp4' | asset_url }}";
+v.addEventListener('error',function(){if(v.error&&v.currentSrc.indexOf('.mp4')<0){v.src=mp4;v.load();go()}},true);
+v.addEventListener('pause',function(){if(!document.hidden)setTimeout(go,50)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
+['touchstart','pointerdown','scroll','keydown'].forEach(function(e){addEventListener(e,go,{passive:true})});
+go()})();
+</script>

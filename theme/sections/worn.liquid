@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<section class="sec" aria-labelledby="worn-h-{{ section.id }}">
+  <div class="worn" data-rise>
+    <h2 class="worn__h h-l" id="worn-h-{{ section.id }}">{{ s.heading }}</h2>
+    <p class="worn__p">{{ s.text }}</p>
+    {%- for i in (1..5) -%}
+      {%- assign k_img = 'image_' | append: i -%}{%- assign k_asset = 'asset_' | append: i -%}{%- assign k_cap = 'caption_' | append: i -%}
+      <figure class="w{{ i }}">
+        {%- render 'pic', img: s[k_img], asset: s[k_asset], alt: s[k_cap], w: 1600, h: 2000, sizes: '(max-width: 760px) 100vw, 50vw' -%}
+        {%- if s[k_cap] != blank -%}<figcaption>{{ s[k_cap] }}</figcaption>{%- endif -%}
+      </figure>
+    {%- endfor -%}
+    {%- if s.note != blank -%}<p class="worn__note">{{ s.note }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Worn",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it wears" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Garment-dyed, stone-washed, cut loose. The mark sits quietly on the chest; the ripple runs across the back." },
+    { "type": "image_picker", "id": "image_1", "label": "Picture 1 (large)" },
+    { "type": "text", "id": "asset_1", "label": "Theme photo 1", "default": "making-01.jpg" },
+    { "type": "text", "id": "caption_1", "label": "Caption 1", "default": "Black, front" },
+    { "type": "image_picker", "id": "image_2", "label": "Picture 2" },
+    { "type": "text", "id": "asset_2", "label": "Theme photo 2", "default": "sample-worn-gallery.jpg" },
+    { "type": "text", "id": "caption_2", "label": "Caption 2", "default": "Black, front" },
+    { "type": "image_picker", "id": "image_3", "label": "Picture 3" },
+    { "type": "text", "id": "asset_3", "label": "Theme photo 3", "default": "making-03.jpg" },
+    { "type": "text", "id": "caption_3", "label": "Caption 3", "default": "The ripple, back" },
+    { "type": "image_picker", "id": "image_4", "label": "Picture 4 (wide)" },
+    { "type": "text", "id": "asset_4", "label": "Theme photo 4", "default": "sample-rack.jpg" },
+    { "type": "text", "id": "caption_4", "label": "Caption 4", "default": "Fifty of each size, hung for packing" },
+    { "type": "image_picker", "id": "image_5", "label": "Picture 5" },
+    { "type": "text", "id": "asset_5", "label": "Theme photo 5", "default": "making-05.jpg" },
+    { "type": "text", "id": "caption_5", "label": "Caption 5", "default": "White, front" },
+    { "type": "text", "id": "note", "label": "Note under the pictures" }
+  ],
+  "presets": [ { "name": "Worn" } ]
+}
+{% endschema %}

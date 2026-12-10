@@ -1,0 +1,8 @@
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title | default: shop.name }}">
+<meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
+<meta property="og:description" content="{{ page_description | default: settings.share_description | escape }}">
+{%- assign share = page_image | default: settings.share_image -%}
+{%- if share -%}<meta property="og:image" content="https:{{ share | image_url: width: 1200 }}">{%- endif -%}
+<meta name="twitter:card" content="summary_large_image">

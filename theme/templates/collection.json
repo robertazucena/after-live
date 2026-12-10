@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "sealed",
+          "settings": {
+            "num": "02",
+            "name": "Anchor"
+          }
+        },
+        "b1": {
+          "type": "sealed",
+          "settings": {
+            "num": "03",
+            "name": ""
+          }
+        },
+        "b2": {
+          "type": "sealed",
+          "settings": {
+            "num": "04",
+            "name": ""
+          }
+        },
+        "b3": {
+          "type": "sealed",
+          "settings": {
+            "num": "05",
+            "name": ""
+          }
+        },
+        "b4": {
+          "type": "sealed",
+          "settings": {
+            "num": "06",
+            "name": ""
+          }
+        },
+        "b5": {
+          "type": "sealed",
+          "settings": {
+            "num": "07",
+            "name": ""
+          }
+        },
+        "b6": {
+          "type": "sealed",
+          "settings": {
+            "num": "08",
+            "name": ""
+          }
+        },
+        "b7": {
+          "type": "sealed",
+          "settings": {
+            "num": "09",
+            "name": ""
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "notify": {
+      "type": "notify",
+      "settings": {}
+    },
+    "worn": {
+      "type": "worn",
+      "settings": {
+        "heading": "In the world",
+        "text": "Chapter 01, worn. Black and white, fifty of each size.",
+        "asset_1": "sample-worn-garden.jpg",
+        "caption_1": "White, front",
+        "asset_2": "making-03.jpg",
+        "caption_2": "Black, the ripple",
+        "asset_3": "sample-worn-gallery.jpg",
+        "caption_3": "Black, front",
+        "asset_4": "sample-rack.jpg",
+        "caption_4": "On the rail",
+        "asset_5": "making-05.jpg",
+        "caption_5": "White, front"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "worn",
+    "notify"
+  ]
+}

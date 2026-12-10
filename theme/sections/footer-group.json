@@ -1,0 +1,16 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "fallback": "making-07.jpg",
+        "credits": "<p>Sample photographs (people, rack, folded, print studio) from Unsplash: Vlah Dumitru, Tamara Harhai, ian dooley, Mediamodifier, 420 FourTwoO, TuanAnh Blue, emarts. Chapter 01's mark added for preview.</p>"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

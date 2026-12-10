@@ -1,0 +1,25 @@
+<section class="verbs" aria-label="{{ section.settings.label | escape }}">
+  {%- for b in section.blocks -%}
+    <div class="verbs__p" {{ b.shopify_attributes }}>
+      {%- render 'pic', img: b.settings.image, asset: b.settings.asset, alt: b.settings.alt, w: 1800, h: 1200, sizes: '100vw' -%}
+      <div class="verbs__w"><span>{{ b.settings.verb }}</span></div>
+      <p class="verbs__s">{{ b.settings.text }}</p>
+    </div>
+  {%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "One verb at a time",
+  "settings": [ { "type": "text", "id": "label", "label": "Name for screen readers", "default": "How a chapter becomes a shirt" } ],
+  "blocks": [
+    { "type": "verb", "name": "Stage", "settings": [
+      { "type": "text", "id": "verb", "label": "Verb", "default": "Write" },
+      { "type": "textarea", "id": "text", "label": "Sentence" },
+      { "type": "image_picker", "id": "image", "label": "Photograph" },
+      { "type": "text", "id": "asset", "label": "Theme photo" },
+      { "type": "text", "id": "alt", "label": "Photo description" }
+    ] }
+  ],
+  "presets": [ { "name": "One verb at a time" } ]
+}
+{% endschema %}

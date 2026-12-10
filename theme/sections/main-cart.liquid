@@ -1,0 +1,31 @@
+<section class="plain" aria-labelledby="ct-h">
+  <h1 class="h-xl" id="ct-h">Your chapter</h1>
+  {%- if cart.item_count == 0 -%}
+    <div class="plain__body"><p class="lead">Nothing owned yet. The story is still just a story.</p><p><a class="btn" href="{{ routes.all_products_collection_url }}">See the chapters</a></p></div>
+  {%- else -%}
+    <form class="plain__body" action="{{ routes.cart_url }}" method="post" novalidate>
+      <div class="lines">
+        {%- for it in cart.items -%}
+          <div class="line">
+            {%- if it.image -%}{{ it.image | image_url: width: 200 | image_tag: width: 96, height: 96, loading: 'lazy', alt: '' }}{%- else -%}<span></span>{%- endif -%}
+            <div>
+              <a class="line__t" href="{{ it.url }}">{{ it.product.title }}</a>
+              <p class="line__v">{{ it.variant.title }}</p>
+              <div class="qty"><button type="button" data-step="-1" aria-label="One fewer">−</button><input class="vh" type="number" name="updates[]" value="{{ it.quantity }}" min="0" aria-label="Quantity"><output>{{ it.quantity }}</output><button type="button" data-step="1" aria-label="One more">+</button></div>
+            </div>
+            <div style="text-align:right"><p class="num">{{ it.final_line_price | money }}</p><a class="rm" href="{{ it.url_to_remove }}">Remove</a></div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <noscript><button class="btn btn--paper" type="submit" name="update">Update</button></noscript>
+    </form>
+    <div class="plain__side">
+      <div class="sum">
+        <div class="sum__row"><span>Subtotal</span><b class="num">{{ cart.total_price | money }}</b></div>
+        <p class="small soft">Shipping is worked out at checkout. Orders ship within 2 business days and arrive in 3 to 7.</p>
+        <form action="{{ routes.cart_url }}" method="post"><button class="btn btn--wide" type="submit" name="checkout">Check out</button></form>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}{ "name": "Cart" }{% endschema %}

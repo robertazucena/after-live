@@ -1,0 +1,5 @@
+<section class="arc" aria-labelledby="lc-h">
+  <div class="arc__h"><h1 class="h-xl" id="lc-h">Collections</h1></div>
+  <div class="arc__list">{%- for c in collections -%}<a class="arc__row" href="{{ c.url }}"><span class="n num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="t">{{ c.title }}</span><span class="s soft">{{ c.products_count }}</span></a>{%- endfor -%}</div>
+</section>
+{% schema %}{ "name": "Collections" }{% endschema %}

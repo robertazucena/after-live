@@ -1,0 +1,27 @@
+<section class="sec" aria-labelledby="mk-h-{{ section.id }}">
+  <div class="mk">
+    <div class="mk__h" data-rise>
+      <h2 class="h-l" id="mk-h-{{ section.id }}">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+    <div class="mk__strip" tabindex="0" aria-label="{{ section.settings.heading | escape }}, scroll sideways">
+      {%- for b in section.blocks -%}
+        <figure {{ b.shopify_attributes }}>
+          <div class="img">{%- render 'pic', img: b.settings.image, asset: b.settings.asset, alt: b.settings.caption, w: 1020, h: 1220, sizes: '(max-width: 760px) 74vw, 26vw' -%}</div>
+          <figcaption>{{ b.settings.caption }}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Photo strip",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A closer look" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "blocks": [ { "type": "photo", "name": "Photo", "settings": [ { "type": "image_picker", "id": "image", "label": "Photograph" }, { "type": "text", "id": "asset", "label": "Theme photo" }, { "type": "text", "id": "caption", "label": "Caption" } ] } ],
+  "presets": [ { "name": "Photo strip" } ]
+}
+{% endschema %}

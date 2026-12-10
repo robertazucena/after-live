@@ -1,0 +1,22 @@
+{%- comment -%} An editor-chosen image, or the theme's own photo as fallback. Params: img, asset, alt, w, h, sizes, cls, eager, drift {%- endcomment -%}
+{%- if img != blank -%}
+  {%- if eager -%}{%- assign ld = 'eager' -%}{%- else -%}{%- assign ld = 'lazy' -%}{%- endif -%}
+  {%- if drift -%}
+    {{ img | image_url: width: 2000 | image_tag: loading: ld, sizes: sizes, alt: img.alt, class: cls, widths: '480,800,1200,1600,2000', data-drift: '' }}
+  {%- else -%}
+    {{ img | image_url: width: 2000 | image_tag: loading: ld, sizes: sizes, alt: img.alt, class: cls, widths: '480,800,1200,1600,2000' }}
+  {%- endif -%}
+{%- elsif asset != blank -%}
+  {%- liquid
+    assign srcset = ''
+    assign ww = w | default: 1600
+    if asset contains '.jpg'
+      capture srcset
+        echo asset | asset_img_url: '640x' | append: ' 640w, '
+        echo asset | asset_img_url: '1000x' | append: ' 1000w, '
+        echo asset | asset_url | append: ' ' | append: ww | append: 'w'
+      endcapture
+    endif
+  -%}
+  <img src="{{ asset | asset_url }}"{% if srcset != '' %} srcset="{{ srcset | strip }}" sizes="{{ sizes | default: '100vw' }}"{% endif %} alt="{{ alt | escape }}" width="{{ w | default: 1600 }}" height="{{ h | default: 2000 }}"{% if cls %} class="{{ cls }}"{% endif %}{% unless eager %} loading="lazy"{% endunless %} decoding="async"{% if drift %} data-drift{% endif %}>
+{%- endif -%}

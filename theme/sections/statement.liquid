@@ -1,0 +1,18 @@
+{%- capture f1 -%}<span class="fr">{% render 'pic', img: section.settings.frame_1, asset: 'drafting.jpg', alt: '' %}</span>{%- endcapture -%}
+{%- capture f2 -%}<span class="fr">{% render 'pic', img: section.settings.frame_2, asset: 'making-07.jpg', alt: '' %}</span>{%- endcapture -%}
+{%- capture f3 -%}<span class="fr">{% render 'pic', img: section.settings.frame_3, asset: 'artifact-closeup.jpg', alt: '' %}</span>{%- endcapture -%}
+<section class="say">
+  <p data-rise><span>{{ section.settings.text | replace: '[1]', f1 | replace: '[2]', f2 | replace: '[3]', f3 }}</span></p>
+</section>
+{% schema %}
+{
+  "name": "Statement",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Statement", "info": "About 25 words. [1] [2] [3] place the small pictures.", "default": "Every chapter is a story [1] you read for free, then a shirt [2] printed once with the mark [3] the story leaves behind." },
+    { "type": "image_picker", "id": "frame_1", "label": "Picture 1" },
+    { "type": "image_picker", "id": "frame_2", "label": "Picture 2" },
+    { "type": "image_picker", "id": "frame_3", "label": "Picture 3" }
+  ],
+  "presets": [ { "name": "Statement" } ]
+}
+{% endschema %}

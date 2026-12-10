@@ -1,0 +1,21 @@
+{%- comment -%} Size guide built from the product's real sizes, so a size that is not sold never appears. rows: "S,38,27" per line {%- endcomment -%}
+{%- assign size_opt = nil -%}
+{%- for o in product.options_with_values -%}{%- assign n = o.name | downcase -%}{%- if n contains 'size' -%}{%- assign size_opt = o -%}{%- endif -%}{%- endfor -%}
+<details class="pd__more">
+  <summary>Size guide</summary>
+  <table class="sizes">
+    <thead><tr><th scope="col">Size</th><th scope="col">Chest (in)</th><th scope="col">Length (in)</th></tr></thead>
+    <tbody>
+      {%- assign lines = rows | newline_to_br | split: '<br />' -%}
+      {%- for l in lines -%}
+        {%- assign cells = l | strip | split: ',' -%}
+        {%- if cells.size < 3 -%}{%- continue -%}{%- endif -%}
+        {%- assign sz = cells[0] | strip -%}
+        {%- if size_opt and size_opt.values contains sz or size_opt == nil -%}
+          <tr><td>{{ sz }}</td><td class="num">{{ cells[1] | strip }}</td><td class="num">{{ cells[2] | strip }}</td></tr>
+        {%- endif -%}
+      {%- endfor -%}
+    </tbody>
+  </table>
+  <p class="small soft" style="margin-top:10px">Relaxed, unisex cut. Measured flat, chest doubled.</p>
+</details>

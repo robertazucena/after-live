@@ -1,0 +1,46 @@
+{%- comment -%}
+  Shared buying form (product page and the chapter's artifact).
+  Params: product, edition, label, ctx ('main' updates the URL), size_rows
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign ci = -1
+  assign si = -1
+  for o in product.options_with_values
+    assign n = o.name | downcase
+    if n contains 'colo'
+      assign ci = forloop.index0
+    endif
+    if n contains 'size'
+      assign si = forloop.index0
+    endif
+  endfor
+-%}
+<div class="pf" data-product="{{ ctx | default: 'inline' }}">
+  <script type="application/json">
+    {"edition": {{ edition | default: 50 }}, "colourIndex": {{ ci }}, "sizeIndex": {{ si }},
+     "variants": [{%- for v in product.variants -%}{"id": {{ v.id }}, "title": {{ v.title | json }}, "options": {{ v.options | json }}, "price": {{ v.price }}, "available": {{ v.available | json }}, "qty": {{ v.inventory_quantity | default: 0 }}, "tracked": {% if v.inventory_management == 'shopify' %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+  </script>
+  {%- form 'product', product, class: 'pf__form', novalidate: 'novalidate' -%}
+    <div style="display:grid;gap:22px">
+      {%- for o in product.options_with_values -%}
+        {%- assign oi = forloop.index0 -%}
+        <fieldset class="opt">
+          <legend>{{ o.name | replace: 'Colors', 'Colour' | replace: 'Color', 'Colour' }}</legend>
+          <div class="opt__row">
+            {%- for val in o.values -%}
+              <label>
+                <input type="radio" name="opt-{{ product.id }}-{{ oi }}" value="{{ val | escape }}"{% if current.options[oi] == val %} checked{% endif %}>
+                <span>{{ val }}</span>
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+      {%- render 'ledger', edition: edition -%}
+      <input type="hidden" name="id" value="{{ current.id }}">
+      <button class="btn btn--wide" type="submit" data-label="{{ label | default: 'Own Chapter 01' }}"{% unless current.available %} disabled{% endunless %}>{% if current.available %}{{ label | default: 'Own Chapter 01' }}{% else %}This size is gone{% endif %}</button>
+      <p class="msg" role="status"></p>
+    </div>
+  {%- endform -%}
+</div>

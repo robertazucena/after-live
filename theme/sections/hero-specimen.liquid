@@ -1,0 +1,66 @@
+{%- liquid
+  assign p = section.settings.product
+  assign price = p.price | default: 111100 | money_without_trailing_zeros
+-%}
+<section class="spec" aria-labelledby="spec-h-{{ section.id }}">
+  <div class="spec__title"><h1 id="spec-h-{{ section.id }}">{{ section.settings.title }}</h1></div>
+  <p class="spec__say">{{ section.settings.say }}</p>
+
+  <nav class="spec__list" aria-label="Chapters">
+    <ol role="list">
+      {%- for b in section.blocks -%}
+        <li {{ b.shopify_attributes }}>
+          <button class="spec__pick" type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-state="{{ b.settings.state }}" data-num="{{ b.settings.num }}"
+            data-fact="{% if b.settings.state == 'open' %}{{ b.settings.fact | escape }}{% else %}{{ b.settings.name | escape }} is sealed until it is finished.{% endif %}">
+            <span class="t">{{ b.settings.name }}</span>{% if b.settings.state == 'sealed' %}<span class="k">sealed</span>{% endif %}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </nav>
+
+  <div class="spec__stage" data-state="open">
+    {%- render 'stage-image', colour: 'Black', view: 'front', product: p, class: 'is-on', eager: true -%}
+    {%- render 'stage-image', colour: 'Black', view: 'back', product: p -%}
+    {%- render 'stage-image', colour: 'White', view: 'front', product: p -%}
+    {%- render 'stage-image', colour: 'White', view: 'back', product: p -%}
+    <div class="spec__seal" aria-hidden="true">
+      {%- render 'mark' -%}
+      <p class="small"><span class="spec__seal-n">This chapter</span> opens when it is finished, not before.</p>
+    </div>
+  </div>
+
+  <div class="spec__foot">
+    <p class="spec__fact">{{ section.blocks.first.settings.fact }}</p>
+    <div class="spec__acts" data-when="open">
+      <a class="btn" href="{{ section.settings.read_url }}">Read Chapter 01</a>
+      <a class="link" href="{{ p.url | default: routes.all_products_collection_url }}">Go to the shirt, {{ price }}</a>
+    </div>
+    <div class="spec__acts" data-when="sealed" hidden>
+      <a class="btn" href="#notify">Tell me when it opens</a>
+    </div>
+  </div>
+  <p class="spec__aside">{{ section.settings.aside }}</p>
+</section>
+{% schema %}
+{
+  "name": "Specimen",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "The After." },
+    { "type": "textarea", "id": "say", "label": "One sentence", "default": "The first chapter of After: a short story you read for free, then a shirt printed once with the mark it leaves. Fifty per size, never restocked." },
+    { "type": "product", "id": "product", "label": "Chapter 01 shirt" },
+    { "type": "url", "id": "read_url", "label": "Read link", "default": "/pages/chapter-01" },
+    { "type": "text", "id": "aside", "label": "Corner note", "default": "Ships worldwide in 3 to 7 days. Returns within 14 days, unworn." }
+  ],
+  "blocks": [
+    { "type": "chapter", "name": "Chapter", "settings": [
+      { "type": "text", "id": "num", "label": "Number", "default": "01" },
+      { "type": "text", "id": "name", "label": "Title", "default": "The After." },
+      { "type": "select", "id": "state", "label": "State", "default": "sealed", "options": [ { "value": "open", "label": "Open" }, { "value": "sealed", "label": "Sealed" } ] },
+      { "type": "text", "id": "fact", "label": "Fact line", "default": "<b>Chapter 01</b>, heavyweight cotton, ₱1,111. Fifty per size." }
+    ] }
+  ],
+  "presets": [ { "name": "Specimen" } ]
+}
+{% endschema %}

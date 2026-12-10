@@ -1,0 +1,158 @@
+{
+  "sections": {
+    "reader": {
+      "type": "chapter-reader",
+      "settings": {
+        "product": "the-after-chapter-01"
+      },
+      "blocks": {
+        "b0": {
+          "type": "fragment",
+          "settings": {
+            "open": true,
+            "text": "<p>This is what’s left. This is the space between them — a record of what remained, told in eight fragments.</p><p>Every ending leaves a shape behind. This is ours.</p>"
+          }
+        },
+        "b1": {
+          "type": "fragment",
+          "settings": {
+            "heading": "Once",
+            "text": "<p>There was a room full of noise, and a version of us that believed it would stay that way. We built routines like promises. We mistook momentum for permanence.</p><p>We called it a plan. We called it forever. We were only wrong about the second part — everything, it turns out, is a draft.</p>"
+          }
+        },
+        "b2": {
+          "type": "fragment",
+          "settings": {
+            "heading": "Then",
+            "text": "<p>Then, without ceremony — it stopped.</p><p>No sound announced it. Only its absence did.</p>"
+          }
+        },
+        "b3": {
+          "type": "stack",
+          "settings": {
+            "words": "What remains\nwhen the noise finally stops?"
+          }
+        },
+        "b4": {
+          "type": "fragment",
+          "settings": {
+            "heading": "After",
+            "text": "<p>Not an echo. Not a scar. Something else — quieter, and still ours.</p><p>This is what remained: a single mark, faint but permanent — the shape a thing leaves behind after it has finished changing you. We started calling it the After.</p>"
+          }
+        },
+        "b5": {
+          "type": "definition",
+          "settings": {
+            "text": "<p><em>after</em> (n.) — the trace left behind by something that has already passed.</p>"
+          }
+        },
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "asset": "open-visual.jpg",
+            "alt": "The black and white Chapter 01 shirts side by side",
+            "side": "wide",
+            "caption": ""
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "asset": "making-07.jpg",
+            "alt": "The ripple mark across the back of a white shirt",
+            "side": "right",
+            "caption": "The mark, as it was first drawn"
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "asset": "making-03.jpg",
+            "alt": "The ripple printed across the back of a black shirt",
+            "side": "left",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "p1",
+        "b1",
+        "p2",
+        "b2",
+        "b3",
+        "b4",
+        "p3",
+        "b5"
+      ]
+    },
+    "making": {
+      "type": "making",
+      "settings": {
+        "heading": "Behind the chapter",
+        "text": "Fragments from the making of Chapter 01: the writing, the print, the final piece."
+      },
+      "blocks": {
+        "b0": {
+          "type": "photo",
+          "settings": {
+            "asset": "drafting.jpg",
+            "caption": "Draft pages"
+          }
+        },
+        "b1": {
+          "type": "photo",
+          "settings": {
+            "asset": "artifact-closeup.jpg",
+            "caption": "The mark, distilled"
+          }
+        },
+        "b2": {
+          "type": "photo",
+          "settings": {
+            "asset": "print-screen.jpg",
+            "caption": "Screen print setup"
+          }
+        },
+        "b3": {
+          "type": "photo",
+          "settings": {
+            "asset": "sample-rack.jpg",
+            "caption": "On the rail, fifty of each"
+          }
+        },
+        "b4": {
+          "type": "photo",
+          "settings": {
+            "asset": "sample-folded.jpg",
+            "caption": "Packed and ready"
+          }
+        },
+        "b5": {
+          "type": "photo",
+          "settings": {
+            "asset": "making-08.jpg",
+            "caption": "The final garment, worn"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "notify": {
+      "type": "notify",
+      "settings": {}
+    }
+  },
+  "order": [
+    "reader",
+    "making",
+    "notify"
+  ]
+}

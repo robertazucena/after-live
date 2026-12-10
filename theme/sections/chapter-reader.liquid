@@ -1,0 +1,80 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+-%}
+<div class="rd-bar" aria-hidden="true"></div>
+<section class="rd-title" aria-labelledby="rd-h">
+  <h1 id="rd-h">{{ s.title }}</h1>
+  <p class="meta"><span>The first of nine chapters</span><span>{{ s.pages }} pages, about {{ s.minutes }} minutes</span><span>Free to read</span></p>
+  <div class="go"><a class="btn" href="#begin">Begin reading</a></div>
+</section>
+
+<article class="rd" id="begin">
+  {%- for b in section.blocks -%}
+    {%- case b.type -%}
+      {%- when 'fragment' -%}
+        <section class="frag{% if b.settings.open %} frag--open{% endif %}" {{ b.shopify_attributes }} data-rise>
+          {%- if b.settings.heading != blank -%}<h2>{{ b.settings.heading }}</h2>{%- endif -%}
+          <div class="txt">{{ b.settings.text }}</div>
+        </section>
+      {%- when 'stack' -%}
+        {%- assign words = b.settings.words | newline_to_br | split: '<br />' -%}
+        <h2 class="stack" {{ b.shopify_attributes }} data-rise>{%- for w in words -%}<span>{{ w | strip }}</span> {% endfor -%}</h2>
+      {%- when 'photo' -%}
+        <figure class="rd-fig rd-fig--{{ b.settings.side }}" {{ b.shopify_attributes }} data-rise>
+          <div class="img">{%- render 'pic', img: b.settings.image, asset: b.settings.asset, alt: b.settings.alt, w: 1600, h: 1200, sizes: '(max-width: 760px) 100vw, 58vw', drift: true -%}</div>
+          {%- if b.settings.caption != blank -%}<figcaption>{{ b.settings.caption }}</figcaption>{%- endif -%}
+        </figure>
+      {%- when 'definition' -%}
+        <div class="def" {{ b.shopify_attributes }} data-rise><p>{{ b.settings.text }}</p></div>
+    {%- endcase -%}
+  {%- endfor -%}
+</article>
+
+<section class="art is-cloth" aria-labelledby="art-h">
+  <div class="art__fig">{%- render 'stage-image', colour: 'Black', view: 'front', product: p, class: 'is-on' -%}{%- render 'stage-image', colour: 'White', view: 'front', product: p -%}</div>
+  <div class="art__col">
+    <h2 class="art__end" id="art-h">{{ s.end_line }}</h2>
+    <p class="soft">{{ s.end_text }}</p>
+    {%- if p -%}
+      <p class="lead num" data-price>{{ p.selected_or_first_available_variant.price | money_without_trailing_zeros }}</p>
+      {%- render 'product-form', product: p, edition: 50, label: 'Own Chapter 01' -%}
+    {%- endif -%}
+    <a class="link" href="{{ routes.all_products_collection_url }}">Return to the chapters</a>
+  </div>
+</section>
+
+<section class="next" aria-label="The next chapter">
+  <p class="t">Next, {{ s.next_name }}</p>
+  <p class="s soft">Sealed until it is finished</p>
+</section>
+{% schema %}
+{
+  "name": "Chapter reader",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "The After." },
+    { "type": "text", "id": "num", "label": "Chapter number", "default": "01" },
+    { "type": "text", "id": "of", "label": "Of", "default": "09" },
+    { "type": "text", "id": "pages", "label": "Pages", "default": "8" },
+    { "type": "text", "id": "minutes", "label": "Minutes to read", "default": "3" },
+    { "type": "product", "id": "product", "label": "The artifact" },
+    { "type": "text", "id": "end_line", "label": "Closing line", "default": "You have reached the after." },
+    { "type": "textarea", "id": "end_text", "label": "Closing text", "default": "The story ends here. The artifact remains. Every chapter leaves something behind; this is Chapter 01's." },
+    { "type": "text", "id": "next_name", "label": "Next chapter name", "default": "Anchor" }
+  ],
+  "blocks": [
+    { "type": "fragment", "name": "Fragment", "settings": [
+      { "type": "text", "id": "heading", "label": "Small heading" },
+      { "type": "richtext", "id": "text", "label": "Text" },
+      { "type": "checkbox", "id": "open", "label": "Opening size", "default": false }
+    ] },
+    { "type": "stack", "name": "Stacked words", "settings": [ { "type": "textarea", "id": "words", "label": "One word or phrase per line" } ] },
+    { "type": "photo", "name": "Photograph", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photograph" }, { "type": "text", "id": "asset", "label": "Theme photo" },
+      { "type": "text", "id": "alt", "label": "Describe the photo" }, { "type": "text", "id": "caption", "label": "Caption" },
+      { "type": "select", "id": "side", "label": "Placement", "options": [ { "value": "wide", "label": "Wide" }, { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ], "default": "wide" }
+    ] },
+    { "type": "definition", "name": "Definition", "settings": [ { "type": "richtext", "id": "text", "label": "Text" } ] }
+  ]
+}
+{% endschema %}
