@@ -1376,3 +1376,44 @@ html.pt-out{background:#151515}
 @media (prefers-reduced-motion:reduce){.reveal,.mark-in,.about-plate,.artifact-trans-frame{--rv:145%;-webkit-mask-image:none;mask-image:none}}
 
 .reveal.rv-done{-webkit-mask-image:none !important;mask-image:none !important}
+
+/* stock pages (product, cart, collection, search, 404): clear the fixed nav, keep After's chrome over Horizon's base styles */
+body.ax-stock .stock-main{padding-top:calc(7rem + env(safe-area-inset-top,0px));min-height:60vh}
+body.ax-stock header.nav{background:rgba(247,247,247,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* stock pages: Horizon's colour schemes aren't defined in this theme, so map its
+   variables to After's palette and type */
+body.ax-stock .stock-main{
+  --color-background:#ffffff;--color-background-rgb:255 255 255;
+  --color-foreground:#151515;--color-foreground-rgb:21 21 21;--color-rgb:21 21 21;
+  --color-foreground-heading:#151515;--color-border:rgba(21,21,21,.14);--color-border-rgb:21 21 21;
+  --color-shadow-rgb:0 0 0;--color-error:#b3261e;--color-success:#1f6f43;
+  --color-input-background:#ffffff;--color-input-text:#151515;--color-input-text-rgb:21 21 21;--color-input-border:rgba(21,21,21,.24);
+  --color-primary-button-background:#151515;--color-primary-button-text:#ffffff;--color-primary-button-border:#151515;
+  --color-primary-button-hover-background:#3f3f3f;--color-primary-button-hover-text:#ffffff;--color-primary-button-hover-border:#3f3f3f;--color-primary-button-focus-outline:#151515;
+  --color-secondary-button-background:transparent;--color-secondary-button-text:#151515;--color-secondary-button-border:rgba(21,21,21,.24);
+  --color-secondary-button-hover-background:#151515;--color-secondary-button-hover-text:#ffffff;--color-secondary-button-hover-border:#151515;
+  --color-variant-background:#ffffff;--color-variant-text:#151515;--color-variant-text-rgb:21 21 21;--color-variant-border:rgba(21,21,21,.24);
+  --color-variant-hover-background:#f7f7f7;--color-variant-hover-text:#151515;--color-variant-hover-border:#151515;
+  --color-selected-variant-background:#151515;--color-selected-variant-text:#ffffff;--color-selected-variant-text-rgb:255 255 255;--color-selected-variant-border:#151515;
+  --color-selected-variant-hover-background:#3f3f3f;--color-selected-variant-hover-text:#ffffff;
+  --options-border-width:1px;--variant-picker-button-border-width:1px;--variant-picker-button-radius:999px;--style-border-radius-buttons-primary:999px;
+  background:#ffffff;color:#151515;font-family:var(--sans);
+}
+body.ax-stock .stock-main h1,body.ax-stock .stock-main h2,body.ax-stock .stock-main .h1,body.ax-stock .stock-main .h2{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;color:#151515}
+body.ax-stock .stock-main .product-information h1{font-size:clamp(2.2rem,3.4vw,3.2rem);line-height:1.05}
+body.ax-stock .stock-main .price{font-family:var(--sans);font-size:1rem;color:#505050}
+body.ax-stock .stock-main .variant-option__button-label{border:1px solid var(--color-variant-border);border-radius:999px;min-height:2.75rem;font-size:.85rem;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+body.ax-stock .stock-main .variant-option__button-label:hover{border-color:#151515}
+body.ax-stock .stock-main .variant-option__button-label:has(:checked){background:#151515;color:#ffffff;border-color:#151515}
+body.ax-stock .stock-main .variant-option__button-label:has(:focus-visible){outline:2px solid #151515;outline-offset:2px}
+body.ax-stock .stock-main .add-to-cart-button,body.ax-stock .stock-main button[name="add"]{background:#151515;color:#ffffff;border:1px solid #151515;border-radius:999px;min-height:3.25rem;font-family:var(--sans);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+body.ax-stock .stock-main .add-to-cart-button:hover,body.ax-stock .stock-main button[name="add"]:hover{background:#3f3f3f;border-color:#3f3f3f}
+body.ax-stock .stock-main .quantity-selector{border:1px solid rgba(21,21,21,.24);border-radius:999px}
+body.ax-stock .stock-main{--sticky-header-offset:6.5rem}
+.cart-note{margin:.4rem 0 1rem;font-size:.75rem;color:var(--ink-faint)}
+/* collection / search grids: Horizon's grid CSS isn't in this trimmed base.css, so lay them out simply */
+body.ax-stock .product-grid-container,body.ax-stock .collection-wrapper,body.ax-stock .main-collection-grid{display:block;max-width:1200px;margin-inline:auto;padding-inline:6vw}
+body.ax-stock .main-collection-grid,body.ax-stock .collection-wrapper .collection-wrapper{padding-inline:0}
+body.ax-stock ul.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2.5rem 1.5rem;list-style:none;margin:2rem 0 6rem;padding:0}
+body.ax-stock ul.product-grid > li{max-width:420px}

@@ -13,8 +13,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+{%- liquid
+  assign ax_page = false
+  if template.name == 'index' or template.suffix == 'chapter-01' or template.suffix == 'about'
+    assign ax_page = true
+  endif
+-%}
+{%- unless ax_page -%}
+  {%- comment -%} Product, cart, collection, search and other stock pages are built from Horizon sections, which need Horizon's styles and scripts. {%- endcomment -%}
+  {%- render 'stylesheets' -%}
+  {%- render 'fonts' -%}
+  {%- render 'theme-styles-variables' -%}
+  {%- render 'scripts', product: product -%}
+{%- endunless -%}
 {{ 'theme.css' | asset_url | stylesheet_tag }}
-{% if template.name == 'index' or template.suffix == 'chapter-01' or template.suffix == 'about' %}{{ 'story.css' | asset_url | stylesheet_tag }}{% endif %}
+{% if ax_page %}{{ 'story.css' | asset_url | stylesheet_tag }}{% endif %}
 {% if template.suffix == 'chapter-01' %}{{ 'chapter.css' | asset_url | stylesheet_tag }}{% endif %}
 <script>
 /* page transition: leaving fades the page out, arriving plays the same preloader
@@ -39,7 +52,7 @@
 })();
 </script>
 </head>
-<body{% if template.name == 'index' or template.suffix == 'chapter-01' or template.suffix == 'about' %} class="ax"{% endif %}>
+<body class="{% if ax_page %}ax{% else %}ax-stock{% endif %}">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <svg class="grain" width="100%" height="100%">
@@ -86,7 +99,7 @@
   <a href="#" id="mobileCartLink">Cart</a>
 </div>
 
-{{ content_for_layout }}
+{% if ax_page %}{{ content_for_layout }}{% else %}<main id="main" class="stock-main">{{ content_for_layout }}</main>{% endif %}
 
 <!-- ============ FOOTER ============ -->
 <footer>
@@ -127,6 +140,8 @@
   </div>
   <div class="cart-foot" id="cartFoot" style="display:none;">
     <div class="cart-row"><span>Items</span><span id="cartItemCount">0</span></div>
+    <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">{{ cart.total_price | money }}</span></div>
+    <p class="cart-note">Shipping calculated at checkout.</p>
     <button class="btn" id="checkoutBtn">Own the Chapter →</button>
   </div>
 </div>

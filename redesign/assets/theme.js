@@ -41,10 +41,17 @@
     window.location.href = '/checkout';
   });
 
+  function money(cents, currency){
+    try { return new Intl.NumberFormat('en-PH', {style:'currency', currency: currency || 'PHP'}).format(cents / 100); }
+    catch(e){ return '₱' + (cents / 100).toFixed(2); }
+  }
+
   function renderCart(cartData){
     if(!cartCountEl) return; /* cart markup not on this page */
     cartCountEl.textContent = cartData.item_count;
     if(cartItemCountEl) cartItemCountEl.textContent = cartData.item_count;
+    var subEl = document.getElementById('cartSubtotal');
+    if(subEl) subEl.textContent = money(cartData.total_price, cartData.currency);
 
     if(cartData.item_count === 0){
       cartItemsEl.innerHTML = '<div class="cart-empty">Nothing owned yet.<br>The story is still just a story.</div>';
@@ -57,12 +64,13 @@
     cartData.items.forEach(function(item){
       var row = document.createElement('div');
       row.className = 'cart-item';
-      var price = (item.final_line_price / 100).toFixed(2);
+      var price = money(item.final_line_price, cartData.currency);
+      var qty = item.quantity > 1 ? ' × ' + item.quantity : '';
       row.innerHTML =
         '<div class="thumb">' + (item.image ? '<img src="' + item.image + '" alt="' + item.product_title + '">' : '') + '</div>' +
         '<div class="ci-info">' +
           '<div class="t1">' + item.product_title + '</div>' +
-          '<div class="t2">' + item.variant_title + ' · $' + price + '</div>' +
+          '<div class="t2">' + item.variant_title + qty + ' · ' + price + '</div>' +
         '</div>' +
         '<button class="remove" data-key="' + item.key + '">Remove</button>';
       cartItemsEl.appendChild(row);
@@ -107,6 +115,54 @@
   fetchCart();
 
   window.AfterCart = { open: openCart, close: closeCart, add: addToCart, refresh: fetchCart };
+})();
+
+
+/* ============ stock pages (product, cart, collection, search, 404, ...) ============
+   The story pages below run their own preloader, nav and menu code. Every other
+   page uses the same layout, so give it the same basics here; otherwise the
+   preloader never lifts. */
+(function(){
+  "use strict";
+  if (!document.body.classList.contains('ax-stock')) return;
+  var pre = document.getElementById('preloader');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lift(){ if (pre) pre.classList.add('hide'); }
+  if (document.readyState === 'complete') setTimeout(lift, reduceMotion ? 0 : 600);
+  else window.addEventListener('load', function(){ setTimeout(lift, reduceMotion ? 0 : 600); });
+  setTimeout(lift, 4000); /* never leave the page covered if a slow asset holds up load */
+
+  var nav = document.getElementById('siteNav');
+  if (nav) {
+    var onScrollNav = function(){ nav.classList.toggle('scrolled', window.scrollY > 40); };
+    document.addEventListener('scroll', onScrollNav, {passive:true});
+    onScrollNav();
+  }
+  /* Horizon's product form adds to cart on its own; when it does, refresh
+     After's cart count and open its drawer so the add is confirmed. The event
+     fires as the request starts, so re-read the cart once it has settled. */
+  document.addEventListener('shopify:cart:lines-update', function(e){
+    if (!window.AfterCart || (e.action && e.action !== 'add')) return;
+    var before = Number((document.getElementById('cartCount') || {}).textContent) || 0;
+    var tries = 0;
+    (function check(){
+      window.AfterCart.refresh().then(function(cart){
+        if (cart.item_count > before || ++tries >= 6) { if (cart.item_count > before) window.AfterCart.open(); }
+        else setTimeout(check, 400);
+      });
+    })();
+  });
+
+  var menu = document.getElementById('mobileMenu');
+  var burger = document.getElementById('burgerBtn');
+  var close = document.getElementById('menuClose');
+  if (menu && burger && close) {
+    burger.addEventListener('click', function(){ menu.classList.add('open'); });
+    close.addEventListener('click', function(){ menu.classList.remove('open'); });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ if (a.id !== 'mobileCartLink') menu.classList.remove('open'); });
+    });
+  }
 })();
 
 
