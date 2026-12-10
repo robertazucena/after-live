@@ -1425,3 +1425,17 @@ body.ax-stock ul.product-grid > li{max-width:420px}
   [data-view]::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
   .cart-close,.close-x,.cart-item .remove{min-height:44px;padding-block:.75rem}
 }
+/* product page: always list sizes small to large, whatever order they were added in Shopify */
+body.ax-stock .variant-option--buttons:has(input[value="S"]){display:flex;flex-wrap:wrap}
+body.ax-stock .variant-option--buttons > :not(label){flex-basis:100%}
+body.ax-stock .variant-option--buttons label:has(input[value="XS"]){order:1}
+body.ax-stock .variant-option--buttons label:has(input[value="S"]){order:2}
+body.ax-stock .variant-option--buttons label:has(input[value="M"]){order:3}
+body.ax-stock .variant-option--buttons label:has(input[value="L"]){order:4}
+body.ax-stock .variant-option--buttons label:has(input[value="XL"]){order:5}
+body.ax-stock .variant-option--buttons label:has(input[value="XXL"]){order:6}
+body.ax-stock .variant-option--buttons label:has(input[value="XXXL"]){order:7}
+/* product page: keep the page inside the same side margins as the nav */
+body.ax-stock .product-information.section{padding-inline:6vw;box-sizing:border-box}
+body.ax-stock .product-information__grid{column-gap:clamp(24px,4vw,64px)}
+@media (max-width:749px){body.ax-stock .product-information.section{padding-inline:0}body.ax-stock .product-details{padding-inline:6vw}}
