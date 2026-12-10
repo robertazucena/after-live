@@ -1417,3 +1417,11 @@ body.ax-stock .product-grid-container,body.ax-stock .collection-wrapper,body.ax-
 body.ax-stock .main-collection-grid,body.ax-stock .collection-wrapper .collection-wrapper{padding-inline:0}
 body.ax-stock ul.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2.5rem 1.5rem;list-style:none;margin:2rem 0 6rem;padding:0}
 body.ax-stock ul.product-grid > li{max-width:420px}
+/* touch: give small controls a 44px hit area without changing how they look */
+@media (pointer:coarse){
+  .size-guide-link{position:relative}
+  .size-guide-link::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+  [data-view]{position:relative}
+  [data-view]::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+  .cart-close,.close-x,.cart-item .remove{min-height:44px;padding-block:.75rem}
+}
