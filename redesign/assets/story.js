@@ -116,8 +116,8 @@
     var v = color && size ? find(color, size) : null;
     if (v) {
       if (v.price) priceEl.textContent = peso(v.price);
-      var pct = clamp(v.inventory_quantity / 50) * 100;
-      inv.innerHTML = (v.available ? v.inventory_quantity + ' of 50 left in ' + size : 'Sold out in ' + size) + '<span class="inventory-bar"><i style="width:' + pct.toFixed(0) + '%"></i></span>';
+      var pct = clamp(v.inventory_quantity / 25) * 100;
+      inv.innerHTML = (v.available ? v.inventory_quantity + ' left in ' : 'Sold out in ') + color.charAt(0).toUpperCase() + color.slice(1) + ' / ' + size + '<span class="inventory-bar"><i style="width:' + pct.toFixed(0) + '%"></i></span>';
     } else inv.textContent = color && !size ? 'Choose a size to see how many are left.' : '';
     own.disabled = !(v && v.available);
     ownLabel.textContent = !color ? 'Choose a colour' : !size ? 'Choose a size' : (v && v.available ? ownText : 'Sold out');
