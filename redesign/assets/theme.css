@@ -1411,6 +1411,10 @@ body.ax-stock .stock-main .add-to-cart-button,body.ax-stock .stock-main button[n
 body.ax-stock .stock-main .add-to-cart-button:hover,body.ax-stock .stock-main button[name="add"]:hover{background:#3f3f3f;border-color:#3f3f3f}
 body.ax-stock .stock-main .quantity-selector{border:1px solid rgba(21,21,21,.24);border-radius:999px}
 body.ax-stock .stock-main{--sticky-header-offset:6.5rem}
+/* cart page: undo the drawer's .cart-items scroll box, which Horizon's cart table also matches */
+body.ax-stock .stock-main .cart-items{flex:none;overflow:visible;padding:0}
+body.ax-stock .stock-main .cart-items__table{min-width:0}
+body.ax-stock .stock-main h3,body.ax-stock .stock-main h4,body.ax-stock .stock-main .h3,body.ax-stock .stock-main .h4{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;color:#151515}
 .cart-note{margin:.4rem 0 1rem;font-size:.75rem;color:var(--ink-faint)}
 /* collection / search grids: Horizon's grid CSS isn't in this trimmed base.css, so lay them out simply */
 body.ax-stock .product-grid-container,body.ax-stock .collection-wrapper,body.ax-stock .main-collection-grid{display:block;max-width:1200px;margin-inline:auto;padding-inline:6vw}
